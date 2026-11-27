@@ -2,7 +2,6 @@
    CSS-ПЕРЕМЕННЫЕ (Визуальная система)
    ========================================= */
 :root {
-    /* Цвета */
     --color-bg-main: #EBE8DC;
     --color-bg-card: #FFFFFF;
     --color-bg-container: #D9D2D0;
@@ -12,16 +11,13 @@
     --color-header-footer: #798B26;
     --color-accent: #E19D29;
     
-    /* Шрифты */
     --font-family: 'Inter', sans-serif;
     
-    /* Скругления */
     --radius-sm: 8px;
     --radius-md: 16px;
     --radius-lg: 24px;
     --radius-pill: 50px;
     
-    /* Тени */
     --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
     --shadow-input: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
@@ -220,7 +216,6 @@ h1 {
     object-fit: contain;
 }
 
-/* Кнопка фильтра */
 .filter-wrapper {
     position: relative;
     display: flex;
@@ -288,7 +283,6 @@ h1 {
     object-fit: contain;
 }
 
-/* Чекбоксы */
 .filter-checkbox {
     display: flex;
     align-items: center;
@@ -360,11 +354,16 @@ h1 {
     flex-direction: column;
     box-shadow: var(--shadow-card);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
 }
 
 .card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card.hidden {
+    display: none;
 }
 
 .card-image-wrapper {
@@ -432,7 +431,6 @@ h1 {
     height: 24px;
 }
 
-/* Кнопка обновления */
 .btn-refresh {
     position: absolute;
     bottom: 20px;
@@ -481,7 +479,156 @@ h1 {
 }
 
 /* =========================================
-   АДАПТИВНОСТЬ (Mobile 375-390px)
+   ОБЩИЕ СТИЛИ МОДАЛЬНЫХ ОКОН
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 28, 18, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--color-bg-card);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--color-text-sub);
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: var(--color-text-main);
+}
+
+/* =========================================
+   СТИЛИ ДЛЯ ОКНА ДЕТАЛЕЙ КАРТОЧКИ
+   ========================================= */
+.modal-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+.modal-content h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    font-size: 16px;
+    color: var(--color-text-sub);
+    margin-bottom: 20px;
+}
+
+.modal-rating {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn-primary {
+    background-color: var(--color-header-footer);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: #5d6c1c;
+}
+
+/* =========================================
+   СТИЛИ ДЛЯ ОКНА ПРЕДУПРЕЖДЕНИЙ (ALERT)
+   ========================================= */
+.alert-content {
+    max-width: 400px;
+    padding: 30px;
+}
+
+.alert-content h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.alert-content p {
+    font-size: 16px;
+    color: var(--color-text-main);
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.alert-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-text-sub);
+    border: 1px solid var(--color-border);
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-bg-container);
+    color: var(--color-text-main);
+}
+
+.alert-buttons .btn-primary {
+    width: auto;
+    padding: 12px 30px;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ (Mobile)
    ========================================= */
 @media (max-width: 768px) {
     .site-header {
@@ -541,6 +688,12 @@ h1 {
     .btn-filter {
         width: 30px;
         height: 30px;
+    }
+
+    .filter-dropdown {
+        width: 100%;
+        max-width: 280px;
+        right: -10px;
     }
 
     .cards-section {
@@ -624,5 +777,26 @@ h1 {
     .site-footer h2, 
     .footer-year {
         font-size: 20px;
+    }
+
+    .modal-content {
+        padding: 30px 20px;
+    }
+    
+    .modal-img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .alert-content {
+        padding: 25px 20px;
+    }
+
+    .alert-buttons {
+        flex-direction: column-reverse; /* Кнопки встают друг под другом на мобильном */
+    }
+
+    .alert-buttons button {
+        width: 100%;
     }
 }

@@ -1,9 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     console.log('Скрипты НейроГид успешно загружены!');
 
-    // =========================================
-    // ЛОГИКА КАСТОМНЫХ ОКОН ПРЕДУПРЕЖДЕНИЙ
-    // =========================================
     const alertOverlay = document.getElementById('alert-overlay');
     const alertTitle = document.getElementById('alert-title');
     const alertMessage = document.getElementById('alert-message');
@@ -56,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Закрытие по клику на темный фон
     if (alertOverlay) {
         alertOverlay.addEventListener('click', (event) => {
             if (event.target === alertOverlay) {
@@ -66,9 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================
     // 1. Обработка кнопки "Войти"
-    // =========================================
     const btnLogin = document.querySelector('.js-btn-login');
     if (btnLogin) {
         btnLogin.addEventListener('click', (event) => {
@@ -76,10 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showAlert('Вход недоступен', 'Извините, сейчас эта функция не работает. Личный кабинет находится в разработке.');
         });
     }
-
-    // =========================================
     // 2. Обработка кнопок "История" и "Новый чат"
-    // =========================================
     const btnHistory = document.querySelector('.js-btn-history');
     if (btnHistory) {
         btnHistory.addEventListener('click', (event) => {
@@ -97,16 +88,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 'Внимание: так как личный кабинет сейчас недоступен, при создании нового чата текущий чат будет стерт. Продолжить?',
                 () => {
                     console.log('Пользователь подтвердил создание нового чата.');
-                    // Здесь можно очистить поиск, если нужно
-                    // document.getElementById('search-input').value = '';
+                    
                 }
             );
         });
     }
 
-    // =========================================
-    // 3. Логика выпадающего окна фильтров
-    // =========================================
+    // Логика выпадающего окна фильтров
+
     const btnFilter = document.querySelector('.btn-filter');
     const filterDropdown = document.getElementById('filter-dropdown');
     if (btnFilter && filterDropdown) {
@@ -121,9 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================
-    // 4. ФИЛЬТРАЦИЯ И ПОИСК КАРТОЧЕК
-    // =========================================
+    //ФИЛЬТРАЦИЯ И ПОИСК КАРТОЧЕК
     const searchInput = document.getElementById('search-input');
     const checkboxes = document.querySelectorAll('.filter-checkbox input');
     const cards = document.querySelectorAll('.card');
@@ -157,9 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (searchInput) searchInput.addEventListener('input', filterCards);
     checkboxes.forEach(cb => cb.addEventListener('change', filterCards));
 
-    // =========================================
-    // 5. МОДАЛЬНОЕ ОКНО ПРИ КЛИКЕ НА КАРТОЧКУ (Детали)
-    // =========================================
     const modalOverlay = document.getElementById('modal-overlay');
     const modalClose = document.getElementById('modal-close');
     const modalImg = document.getElementById('modal-img');

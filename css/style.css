@@ -1,0 +1,300 @@
+/* Подключение шрифтов и сброс */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #EBE8DC;
+    color: #1A1C12;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ====== ШАПКА ====== */
+.site-header {
+    background-color: #798B26;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Расстояние между иконками */
+}
+
+.header-icon {
+    width: 45px; /* Увеличили размер иконок */
+    height: 45px;
+    object-fit: contain; /* Защита от искажения */
+    cursor: pointer;
+}
+
+.btn-login {
+    background-color: #FFFFFF;
+    color: #1A1C12;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #D9D2D0;
+}
+
+/* ====== ГЛАВНЫЙ ЭКРАН ====== */
+main {
+    flex: 1;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 24px; /* Уменьшил, чтобы лучше смотрелось */
+    font-weight: 400;
+    color: #1A1C12;
+    margin-bottom: 40px;
+}
+
+/* Поиск и фильтр */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-input-wrapper {
+    position: relative;
+    flex-grow: 1;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    padding: 12px 50px 12px 20px; 
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    color: #1A1C12;
+    border: 1px solid #8D8179;
+    border-radius: 20px; /* Сделал более круглым */
+    outline: none;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Легкая тень как на макете */
+}
+
+.search-input-wrapper input::placeholder {
+    color: #8D8179;
+}
+
+.search-input-wrapper input:focus {
+    border-color: #798B26;
+}
+
+.btn-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-search img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain; /* Защита от искажения */
+}
+
+/* ИСПРАВЛЕНИЕ ИКОНКИ ФИЛЬТРА */
+.btn-filter {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;  /* Фиксируем ширину кнопки */
+    height: 36px; /* Фиксируем высоту кнопки */
+}
+
+.btn-filter img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Защита от искажения */
+}
+
+/* ====== БЛОК С КАРТОЧКАМИ ====== */
+.cards-section {
+    padding: 0 40px 60px;
+    display: flex;
+    justify-content: center;
+}
+
+.cards-wrapper {
+    background-color: #D9D2D0;
+    border-radius: 24px;
+    padding: 40px;
+    position: relative; 
+    width: 100%;
+    max-width: 1200px;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Чуть увеличил расстояние между карточками */
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #FFFFFF;
+    border: 1px solid #8D8179;
+    border-radius: 24px;
+    padding: 20px;
+    width: 320px; /* Сделал карточки чуть шире */
+    display: flex;
+    flex-direction: column;
+}
+
+.card-image-wrapper {
+    background-color: #FFFFFF;
+    border: 1px solid #8D8179;
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+.card-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.card h3 {
+    font-size: 26px; /* Подогнал под макет */
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 16px;
+    font-weight: 400;
+    color: #596047;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.card-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1A1C12;
+}
+
+.card-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rating-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1A1C12;
+}
+
+.star-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+/* ИСПРАВЛЕНИЕ ИКОНКИ ОБНОВЛЕНИЯ */
+.btn-refresh {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: transparent; /* Убираем зеленый фон, он уже есть на картинке */
+    border: none;
+    border-radius: 50%;
+    width: 45px;  /* Задаем четкий размер */
+    height: 45px; /* Задаем четкий размер */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: not-allowed;
+    padding: 0; /* Убираем отступы, чтобы картинка не сжималась */
+}
+
+.btn-refresh img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Иконка сохранит свои пропорции */
+    display: block;
+}
+
+/* ====== ПОДВАЛ ====== */
+.site-footer {
+    background-color: #798B26;
+    color: #1A1C12;
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 40px;
+}
+
+.site-footer h2 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.footer-year {
+    font-size: 32px;
+    font-weight: 700;
+}

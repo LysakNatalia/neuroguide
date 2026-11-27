@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НейроГид — подбор нейросетей под ваши задачи</title>
+    <!-- Подключаем шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <!-- Левая часть: иконки -->
+        <div class="header-icons">
+            <!-- Иконка поиска заменена на logo.png -->
+            <a href="#search-section" aria-label="Поиск">
+                <img src="assets/images/logo.png" alt="Иконка поиска (лого)" class="header-icon">
+            </a>
+            <a href="#" aria-label="История чата">
+                <img src="assets/images/icon-history.png" alt="Иконка истории" class="header-icon">
+            </a>
+            <a href="#" aria-label="Новая подборка">
+                <img src="assets/images/icon-new.png" alt="Иконка плюс" class="header-icon">
+            </a>
+        </div>
+        
+        <!-- Правая часть: кнопка Войти -->
+        <button class="btn-login" type="button">Войти</button>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <!-- Главный экран (Hero) -->
+        <section class="hero" id="search-section">
+            <!-- Логотип по центру (используем тот же файл) -->
+            <img src="assets/images/logo.png" alt="Логотип НейроГид" class="hero-logo">
+            
+            <h1>НейроГид</h1>
+            <p class="subtitle">Поможем подобрать нейросети под Ваши задачи!</p>
+            
+            <!-- Поисковая строка и фильтр -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <input type="text" name="query" placeholder="Введите запрос..." aria-label="Поисковый запрос">
+                    <button type="submit" class="btn-search" aria-label="Отправить запрос">
+                        <img src="assets/images/icon-arrow-up.png" alt="Стрелка вверх">
+                    </button>
+                </div>
+                <button class="btn-filter" aria-label="Фильтры">
+                    <img src="assets/images/icon-filter.png" alt="Иконка фильтра">
+                </button>
+            </div>
+        </section>
+
+        <!-- Секция с карточками (код остался без изменений) -->
+        <section class="cards-section">
+            <div class="cards-wrapper">
+                <div class="cards-container">
+                    
+                    <!-- Карточка 1: Подарок -->
+                    <article class="card">
+                        <div class="card-image-wrapper">
+                            <img src="assets/images/gift.jpg" alt="Коробка с подарком" class="card-img">
+                        </div>
+                        <h3>Подобрать подарок</h3>
+                        <p>Опишите получателя — получите идеи и сценарий подбора</p>
+                        <div class="card-footer">
+                            <span class="card-label">Оценка:</span>
+                            <div class="card-rating">
+                                <span class="rating-value">4.5</span>
+                                <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 2: Код -->
+                    <article class="card">
+                        <div class="card-image-wrapper">
+                            <img src="assets/images/code.png" alt="Компьютер с кодом" class="card-img">
+                        </div>
+                        <h3>Написать код</h3>
+                        <p>Подскажем инструмент и подход</p>
+                        <div class="card-footer">
+                            <span class="card-label">Оценка:</span>
+                            <div class="card-rating">
+                                <span class="rating-value">4.5</span>
+                                <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 3: Иллюстрации -->
+                    <article class="card">
+                        <div class="card-image-wrapper">
+                            <img src="assets/images/palette.png" alt="Палитра с красками" class="card-img">
+                        </div>
+                        <h3>Иллюстрации по описанию</h3>
+                        <p>Подскажем лучшие нейросети для генерации иллюстраций и картинок</p>
+                        <div class="card-footer">
+                            <span class="card-label">Оценка:</span>
+                            <div class="card-rating">
+                                <span class="rating-value">4.5</span>
+                                <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+                
+                <!-- Кнопка обновить (пока неактивна) -->
+                <button class="btn-refresh" disabled aria-label="Обновить подборку">
+                    <img src="assets/images/icon-refresh.png" alt="Иконка обновления">
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="site-footer" id="contacts">
+        <h2>Контакты</h2>
+        <p class="footer-year">2026</p>
+    </footer>
+
+</body>
+</html>

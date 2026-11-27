@@ -75,6 +75,11 @@ img {
     align-items: center;
     gap: 20px;
 }
+.header-icons a {
+    display: flex;
+    text-decoration: none;
+    outline: none;
+}
 
 .header-icon {
     width: 40px;
@@ -401,7 +406,7 @@ h1 {
 @media (max-width: 768px) {
     /* Шапка */
     .site-header {
-        padding: 15px 20px;
+        padding: 10px 15px;
     }
     
     .header-icons {
@@ -414,79 +419,137 @@ h1 {
     }
 
     .btn-login {
-        padding: 8px 16px;
+        padding: 6px 16px;
         font-size: 16px;
     }
 
     /* Главный экран */
     .hero {
-        padding: 40px 20px 30px;
+        padding: 30px 15px 20px;
+    }
+
+    .hero-logo {
+        width: 60px;
+        height: 60px;
     }
 
     h1 {
         font-size: 32px;
+        margin-bottom: 10px;
     }
 
     .subtitle {
-        font-size: 18px;
-        margin-bottom: 30px;
+        font-size: 16px;
+        margin-bottom: 25px;
     }
 
+    /* Форма поиска */
     .search-container {
         flex-direction: row;
         gap: 10px;
+        padding: 0 10px;
     }
 
     .search-input-wrapper input {
-        padding: 12px 40px 12px 16px;
+        padding: 10px 35px 10px 15px;
         font-size: 14px;
     }
 
     .btn-search {
         width: 24px;
         height: 24px;
-        right: 10px;
+        right: 8px;
     }
 
-    /* Карточки */
+    .btn-filter {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Блок с карточками */
     .cards-section {
-        padding: 0 15px 40px;
+        padding: 0 10px 30px;
     }
 
     .cards-wrapper {
-        padding: 20px 15px;
+        padding: 15px;
+        border-radius: 20px;
     }
 
-    /* Изменяем Grid на 1 колонку на мобильном */
+    /* Перестраиваем Grid в одну колонку */
     .cards-container {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 15px;
+    }
+
+    /* КАРТОЧКА: Делаем горизонтальное расположение (картинка слева, текст справа) */
+    .card {
+        flex-direction: row; /* Меняем направление на строку */
+        padding: 15px;
+        align-items: flex-start;
+        gap: 15px;
     }
 
     .card-image-wrapper {
-        height: 160px;
+        width: 100px; /* Фиксируем ширину картинки */
+        min-width: 100px;
+        height: 100px; /* Фиксируем высоту */
+        margin-bottom: 0;
+        padding: 5px;
+        border-radius: 12px;
+    }
+
+    /* Контейнер для текста внутри карточки */
+    .card-content {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
     }
 
     .card h3 {
-        font-size: 20px;
+        font-size: 16px; /* Уменьшаем шрифт заголовка */
+        margin-bottom: 5px;
+    }
+
+    .card p {
+        font-size: 12px; /* Уменьшаем шрифт описания */
+        margin-bottom: 10px;
+        line-height: 1.3;
+    }
+
+    .card-footer {
+        margin-top: auto;
+    }
+
+    .card-label, 
+    .rating-value {
+        font-size: 14px;
+    }
+
+    .star-icon {
+        width: 18px;
+        height: 18px;
     }
 
     /* Кнопка обновления на мобильном */
     .btn-refresh {
-        position: static; /* Убираем абсолютное позиционирование */
-        margin: 20px auto 0;
-        display: block;
+        position: absolute; /* Оставляем внутри серого блока */
+        bottom: 15px;
+        right: 15px;
+        width: 30px;
+        height: 30px;
     }
 
     /* Подвал */
     .site-footer {
         flex-direction: column;
-        gap: 10px;
+        gap: 5px;
         text-align: center;
-        padding: 20px;
+        padding: 15px;
     }
 
-    .site-footer h2, .footer-year {
-        font-size: 24px;
+    .site-footer h2, 
+    .footer-year {
+        font-size: 20px;
     }
 }

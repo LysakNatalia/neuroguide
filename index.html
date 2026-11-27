@@ -36,23 +36,55 @@
     <main>
         <!-- Главный экран (Hero) -->
         <section class="hero" id="search-section">
-            <!-- Логотип по центру (используем тот же файл) -->
             <img src="assets/images/logo.png" alt="Логотип НейроГид" class="hero-logo">
             
             <h1>НейроГид</h1>
             <p class="subtitle">Поможем подобрать нейросети под Ваши задачи!</p>
             
-            <!-- Поисковая строка и фильтр -->
-            <div class="search-container">
-                <div class="search-input-wrapper">
-                    <input type="text" name="query" placeholder="Введите запрос..." aria-label="Поисковый запрос">
-                    <button type="submit" class="btn-search" aria-label="Отправить запрос">
-                        <img src="assets/images/icon-arrow-up.png" alt="Стрелка вверх">
-                    </button>
+            <!-- Главный контейнер для поиска и выпадающего окна -->
+            <div class="search-area">
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <input type="text" name="query" placeholder="Введите запрос..." aria-label="Поисковый запрос">
+                        <button type="submit" class="btn-search" aria-label="Отправить запрос">
+                            <img src="assets/images/icon-arrow-up.png" alt="Стрелка вверх">
+                        </button>
+                    </div>
+                    
+                    <!-- Обертка для кнопки фильтра (ВАЖНО) -->
+                    <div class="filter-wrapper">
+                        <button class="btn-filter" aria-label="Фильтры">
+                            <img src="assets/images/icon-filter.png" alt="Иконка фильтра" class="filter-btn-icon">
+                        </button>
+
+                        <!-- Выпадающее окно фильтров -->
+                        <div class="filter-dropdown" id="filter-dropdown">
+                            <div class="filter-icon-top">
+                                <img src="assets/images/icon-filter.png" alt="Иконка фильтра" class="filter-dropdown-icon">
+                            </div>
+                            
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="filter" value="paid">
+                                <span>Платные</span>
+                            </label>
+                            
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="filter" value="free">
+                                <span>Бесплатные</span>
+                            </label>
+                            
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="filter" value="russian">
+                                <span>Российские</span>
+                            </label>
+                            
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="filter" value="foreign">
+                                <span>Зарубежные</span>
+                            </label>
+                        </div>
+                    </div>
                 </div>
-                <button class="btn-filter" aria-label="Фильтры">
-                    <img src="assets/images/icon-filter.png" alt="Иконка фильтра">
-                </button>
             </div>
         </section>
 
@@ -66,29 +98,33 @@
                         <div class="card-image-wrapper">
                             <img src="assets/images/gift.jpg" alt="Коробка с подарком" class="card-img">
                         </div>
-                        <h3>Подобрать подарок</h3>
-                        <p>Опишите получателя — получите идеи и сценарий подбора</p>
-                        <div class="card-footer">
-                            <span class="card-label">Оценка:</span>
-                            <div class="card-rating">
-                                <span class="rating-value">4.5</span>
-                                <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                        <div class="card-content">
+                            <h3>Подобрать подарок</h3>
+                            <p>Опишите получателя — получите идеи и сценарий подбора</p>
+                            <div class="card-footer">
+                                <span class="card-label">Оценка:</span>
+                                <div class="card-rating">
+                                    <span class="rating-value">4.5</span>
+                                    <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                                </div>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Карточка 2: Код -->
+                        <!-- Карточка 2: Код -->
                     <article class="card">
                         <div class="card-image-wrapper">
                             <img src="assets/images/code.png" alt="Компьютер с кодом" class="card-img">
                         </div>
-                        <h3>Написать код</h3>
-                        <p>Подскажем инструмент и подход</p>
-                        <div class="card-footer">
-                            <span class="card-label">Оценка:</span>
-                            <div class="card-rating">
-                                <span class="rating-value">4.5</span>
-                                <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                        <div class="card-content">
+                            <h3>Написать код</h3>
+                            <p>Подскажем инструмент и подход</p>
+                            <div class="card-footer">
+                                <span class="card-label">Оценка:</span>
+                                <div class="card-rating">
+                                    <span class="rating-value">4.5</span>
+                                    <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -98,20 +134,21 @@
                         <div class="card-image-wrapper">
                             <img src="assets/images/palette.png" alt="Палитра с красками" class="card-img">
                         </div>
-                        <h3>Иллюстрации по описанию</h3>
-                        <p>Подскажем лучшие нейросети для генерации иллюстраций и картинок</p>
-                        <div class="card-footer">
-                            <span class="card-label">Оценка:</span>
-                            <div class="card-rating">
-                                <span class="rating-value">4.5</span>
-                                <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                        <div class="card-content">
+                            <h3>Иллюстрации по описанию</h3> 
+                            <p>Подскажем лучшие нейросети для генерации иллюстраций и картинок</p>
+                            <div class="card-footer">
+                                <span class="card-label">Оценка:</span>
+                                <div class="card-rating">
+                                    <span class="rating-value">4.5</span>
+                                    <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                                </div>
                             </div>
                         </div>
                     </article>
 
                 </div>
-                
-                <!-- Кнопка обновить (пока неактивна) -->
+
                 <button class="btn-refresh" disabled aria-label="Обновить подборку">
                     <img src="assets/images/icon-refresh.png" alt="Иконка обновления">
                 </button>
@@ -119,7 +156,6 @@
         </section>
     </main>
 
-    <!-- Подвал -->
     <footer class="site-footer" id="contacts">
         <h2>Контакты</h2>
         <p class="footer-year">2026</p>

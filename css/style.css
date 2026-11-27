@@ -1,4 +1,34 @@
-/* Подключение шрифтов и сброс */
+/* =========================================
+   CSS-ПЕРЕМЕННЫЕ (Визуальная система)
+   ========================================= */
+:root {
+    /* Цвета из макета */
+    --color-bg-main: #EBE8DC;
+    --color-bg-card: #FFFFFF;
+    --color-bg-container: #D9D2D0;
+    --color-text-main: #1A1C12;
+    --color-text-sub: #596047;
+    --color-border: #8D8179;
+    --color-header-footer: #798B26;
+    --color-accent: #E19D29; /* Цвет звезды */
+    
+    /* Шрифты */
+    --font-family: 'Inter', sans-serif;
+    
+    /* Скругления */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 50px;
+    
+    /* Тени */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-input: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   БАЗОВЫЙ СБРОС И НАСТРОЙКИ
+   ========================================= */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -6,92 +36,120 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background-color: #EBE8DC;
-    color: #1A1C12;
+    font-family: var(--font-family);
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
     line-height: 1.4;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-/* ====== ШАПКА ====== */
+main {
+    flex: 1;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =========================================
+   ШАПКА (Header)
+   ========================================= */
 .site-header {
-    background-color: #798B26;
+    background-color: var(--color-header-footer);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
+    padding: 15px 40px;
+    /* Состояние при навигации */
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .header-icons {
     display: flex;
     align-items: center;
-    gap: 15px; /* Расстояние между иконками */
+    gap: 20px;
 }
 
 .header-icon {
-    width: 45px; /* Увеличили размер иконок */
-    height: 45px;
-    object-fit: contain; /* Защита от искажения */
-    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
 }
 
+.header-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Кнопка Войти */
 .btn-login {
-    background-color: #FFFFFF;
-    color: #1A1C12;
-    font-family: 'Inter', sans-serif;
-    font-size: 20px;
-    font-weight: 400;
+    background-color: var(--color-bg-card);
+    color: var(--color-text-main);
+    font-family: var(--font-family);
+    font-size: 18px;
+    font-weight: 700;
     padding: 10px 30px;
-    border: none;
-    border-radius: 12px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.2s ease;
 }
 
 .btn-login:hover {
-    background-color: #D9D2D0;
+    background-color: var(--color-bg-container);
 }
 
-/* ====== ГЛАВНЫЙ ЭКРАН ====== */
-main {
-    flex: 1;
+.btn-login:focus-visible {
+    outline: 2px solid var(--color-text-main);
+    outline-offset: 2px;
 }
 
+.btn-login:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   ГЛАВНЫЙ ЭКРАН (Hero)
+   ========================================= */
 .hero {
     text-align: center;
-    padding: 50px 20px;
+    padding: 60px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .hero-logo {
     width: 80px;
     height: 80px;
-    object-fit: contain;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 h1 {
     font-size: 48px;
     font-weight: 700;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 .subtitle {
-    font-size: 24px; /* Уменьшил, чтобы лучше смотрелось */
+    font-size: 24px;
     font-weight: 400;
-    color: #1A1C12;
     margin-bottom: 40px;
 }
 
-/* Поиск и фильтр */
+/* Форма поиска */
 .search-container {
     display: flex;
-    justify-content: center;
     align-items: center;
     gap: 15px;
+    width: 100%;
     max-width: 600px;
-    margin: 0 auto;
 }
 
 .search-input-wrapper {
@@ -101,65 +159,89 @@ h1 {
 
 .search-input-wrapper input {
     width: 100%;
-    padding: 12px 50px 12px 20px; 
-    font-family: 'Inter', sans-serif;
-    font-size: 18px;
-    color: #1A1C12;
-    border: 1px solid #8D8179;
-    border-radius: 20px; /* Сделал более круглым */
+    padding: 14px 50px 14px 20px;
+    font-family: var(--font-family);
+    font-size: 16px;
+    color: var(--color-text-main);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg-card);
+    box-shadow: var(--shadow-input);
     outline: none;
-    background-color: #FFFFFF;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Легкая тень как на макете */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Состояния для input */
 .search-input-wrapper input::placeholder {
-    color: #8D8179;
+    color: var(--color-border);
 }
 
-.search-input-wrapper input:focus {
-    border-color: #798B26;
+.search-input-wrapper input:focus-visible {
+    border-color: var(--color-header-footer);
+    box-shadow: 0 0 0 3px rgba(121, 139, 38, 0.2);
+}
+
+.search-input-wrapper input:invalid {
+    border-color: red; /* Заготовка для ошибки */
 }
 
 .btn-search {
     position: absolute;
-    right: 10px;
+    right: 8px;
     top: 50%;
     transform: translateY(-50%);
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.btn-search:hover {
+    transform: translateY(-50%) scale(1.1);
 }
 
 .btn-search img {
-    width: 28px;
-    height: 28px;
-    object-fit: contain; /* Защита от искажения */
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
-/* ИСПРАВЛЕНИЕ ИКОНКИ ФИЛЬТРА */
+/* Кнопка фильтра */
 .btn-filter {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;  /* Фиксируем ширину кнопки */
-    height: 36px; /* Фиксируем высоту кнопки */
+    transition: transform 0.2s ease;
+}
+
+.btn-filter:hover {
+    transform: scale(1.1);
+}
+
+.btn-filter:focus-visible {
+    outline: 2px solid var(--color-header-footer);
+    border-radius: var(--radius-sm);
 }
 
 .btn-filter img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Защита от искажения */
+    object-fit: contain;
 }
 
-/* ====== БЛОК С КАРТОЧКАМИ ====== */
+/* =========================================
+   БЛОК С КАРТОЧКАМИ (Grid)
+   ========================================= */
 .cards-section {
     padding: 0 40px 60px;
     display: flex;
@@ -167,126 +249,140 @@ h1 {
 }
 
 .cards-wrapper {
-    background-color: #D9D2D0;
-    border-radius: 24px;
+    background-color: var(--color-bg-container);
+    border-radius: var(--radius-lg);
     padding: 40px;
-    position: relative; 
+    position: relative;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1100px;
 }
 
+/* Использование Grid для карточек */
 .cards-container {
-    display: flex;
-    justify-content: center;
-    gap: 30px; /* Чуть увеличил расстояние между карточками */
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки */
+    gap: 30px;
 }
 
 .card {
-    background-color: #FFFFFF;
-    border: 1px solid #8D8179;
-    border-radius: 24px;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
     padding: 20px;
-    width: 320px; /* Сделал карточки чуть шире */
     display: flex;
     flex-direction: column;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 .card-image-wrapper {
-    background-color: #FFFFFF;
-    border: 1px solid #8D8179;
-    border-radius: 20px;
-    padding: 15px;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    height: 200px;
     margin-bottom: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 200px;
+    padding: 15px;
 }
 
 .card-img {
-    max-width: 100%;
     max-height: 100%;
     object-fit: contain;
 }
 
 .card h3 {
-    font-size: 26px; /* Подогнал под макет */
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.2;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .card p {
     font-size: 16px;
-    font-weight: 400;
-    color: #596047;
-    margin-bottom: 25px;
-    flex-grow: 1;
+    color: var(--color-text-sub);
+    margin-bottom: 20px;
+    flex-grow: 1; /* Прижимаем футер к низу */
 }
 
 .card-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: auto;
 }
 
 .card-label {
     font-size: 18px;
     font-weight: 700;
-    color: #1A1C12;
 }
 
 .card-rating {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 .rating-value {
     font-size: 18px;
     font-weight: 700;
-    color: #1A1C12;
 }
 
 .star-icon {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
+    width: 24px;
+    height: 24px;
 }
 
-/* ИСПРАВЛЕНИЕ ИКОНКИ ОБНОВЛЕНИЯ */
+/* Кнопка обновления */
 .btn-refresh {
     position: absolute;
     bottom: 20px;
     right: 20px;
-    background-color: transparent; /* Убираем зеленый фон, он уже есть на картинке */
+    background: none;
     border: none;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
     border-radius: 50%;
-    width: 45px;  /* Задаем четкий размер */
-    height: 45px; /* Задаем четкий размер */
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.btn-refresh:hover {
+    transform: rotate(90deg) scale(1.1);
+}
+
+.btn-refresh:focus-visible {
+    outline: 2px solid var(--color-header-footer);
+    outline-offset: 2px;
+}
+
+.btn-refresh:disabled {
     cursor: not-allowed;
-    padding: 0; /* Убираем отступы, чтобы картинка не сжималась */
+    opacity: 0.6; /* Показываем, что кнопка неактивна */
 }
 
 .btn-refresh img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Иконка сохранит свои пропорции */
-    display: block;
+    object-fit: contain;
 }
 
-/* ====== ПОДВАЛ ====== */
+/* =========================================
+   ПОДВАЛ (Footer)
+   ========================================= */
 .site-footer {
-    background-color: #798B26;
-    color: #1A1C12;
+    background-color: var(--color-header-footer);
+    color: var(--color-text-main);
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 30px 40px;
+    margin-top: auto;
 }
 
 .site-footer h2 {
@@ -297,4 +393,100 @@ h1 {
 .footer-year {
     font-size: 32px;
     font-weight: 700;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ (Mobile 375-390px)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Шапка */
+    .site-header {
+        padding: 15px 20px;
+    }
+    
+    .header-icons {
+        gap: 10px;
+    }
+    
+    .header-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .btn-login {
+        padding: 8px 16px;
+        font-size: 16px;
+    }
+
+    /* Главный экран */
+    .hero {
+        padding: 40px 20px 30px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    .search-container {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .search-input-wrapper input {
+        padding: 12px 40px 12px 16px;
+        font-size: 14px;
+    }
+
+    .btn-search {
+        width: 24px;
+        height: 24px;
+        right: 10px;
+    }
+
+    /* Карточки */
+    .cards-section {
+        padding: 0 15px 40px;
+    }
+
+    .cards-wrapper {
+        padding: 20px 15px;
+    }
+
+    /* Изменяем Grid на 1 колонку на мобильном */
+    .cards-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card-image-wrapper {
+        height: 160px;
+    }
+
+    .card h3 {
+        font-size: 20px;
+    }
+
+    /* Кнопка обновления на мобильном */
+    .btn-refresh {
+        position: static; /* Убираем абсолютное позиционирование */
+        margin: 20px auto 0;
+        display: block;
+    }
+
+    /* Подвал */
+    .site-footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .site-footer h2, .footer-year {
+        font-size: 24px;
+    }
 }

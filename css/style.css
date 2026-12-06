@@ -339,7 +339,6 @@ h1 {
     max-width: 1100px;
 }
 
-/* Делаем сетку 3x2 для 6 карточек на десктопе */
 .cards-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -485,7 +484,7 @@ h1 {
 }
 
 /* =========================================
-   ОБЩИЕ СТИЛИ МОДАЛЬНЫХ ОКОН
+   МОДАЛЬНОЕ ОКНО
    ========================================= */
 .modal-overlay {
     position: fixed;
@@ -515,11 +514,13 @@ h1 {
     padding: 40px;
     border-radius: var(--radius-lg);
     width: 90%;
-    max-width: 500px;
+    max-width: 600px;
     position: relative;
     transform: translateY(20px);
     transition: transform 0.3s ease;
-    text-align: center;
+    text-align: left;
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 .modal-overlay.active .modal-content {
@@ -542,30 +543,112 @@ h1 {
     color: var(--color-text-main);
 }
 
-/* =========================================
-   СТИЛИ ДЛЯ ОКНА ДЕТАЛЕЙ КАРТОЧКИ
-   ========================================= */
 .modal-img {
-    width: 150px;
-    height: 150px;
+    width: 120px;
+    height: 120px;
     object-fit: contain;
     margin: 0 auto 20px;
 }
 
 .modal-content h2 {
     font-size: 28px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
+    text-align: center;
 }
 
-.modal-content p {
+.modal-content > p {
     font-size: 16px;
     color: var(--color-text-sub);
     margin-bottom: 20px;
+    text-align: center;
 }
 
-.modal-rating {
+/* Блок инструментов в модалке */
+.modal-tools-section {
+    background-color: var(--color-bg-main);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+}
+
+.modal-tools-section h3, 
+.modal-prompt-section h3 {
     font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--color-text-main);
+}
+
+.modal-tools-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.modal-tools-list li {
+    background-color: var(--color-bg-card);
+    padding: 15px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    border-left: 4px solid var(--color-header-footer);
+}
+
+.modal-tools-list li:last-child {
+    margin-bottom: 0;
+}
+
+.tool-name {
+    font-weight: 700;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.tool-desc {
+    font-size: 14px;
+    color: var(--color-text-sub);
+}
+
+/* Блок промпта */
+.modal-prompt-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--color-border);
+    margin-bottom: 20px;
+}
+
+.prompt-placeholder {
+    font-size: 14px;
+    color: #d9534f;
+    margin: 0;
+    font-style: italic;
+}
+
+/* =========================================
+   СТИЛИ ДЛЯ ОКНА ПРЕДУПРЕЖДЕНИЙ (ALERT)
+   ========================================= */
+.alert-content {
+    max-width: 400px;
+    padding: 30px;
+    text-align: center;
+}
+
+.alert-content h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.alert-content p {
+    font-size: 16px;
+    color: var(--color-text-main);
     margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.alert-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
 }
 
 .btn-primary {
@@ -583,32 +666,6 @@ h1 {
 
 .btn-primary:hover {
     background-color: #5d6c1c;
-}
-
-/* =========================================
-   СТИЛИ ДЛЯ ОКНА ПРЕДУПРЕЖДЕНИЙ (ALERT)
-   ========================================= */
-.alert-content {
-    max-width: 400px;
-    padding: 30px;
-}
-
-.alert-content h2 {
-    font-size: 24px;
-    margin-bottom: 15px;
-}
-
-.alert-content p {
-    font-size: 16px;
-    color: var(--color-text-main);
-    margin-bottom: 25px;
-    line-height: 1.5;
-}
-
-.alert-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 15px;
 }
 
 .btn-secondary {
@@ -792,10 +849,6 @@ h1 {
     .modal-img {
         width: 100px;
         height: 100px;
-    }
-
-    .alert-content {
-        padding: 25px 20px;
     }
 
     .alert-buttons {

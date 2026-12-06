@@ -5,8 +5,12 @@
         "category": "Личные задачи",
         "description": "Опишите получателя — получите идеи и сценарий подбора",
         "tags": ["paid", "russian"],
-        "image": "gift.jpg",
-        "link": "#"
+        "image": "assets/images/gift.jpg",
+        "tools": [
+            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Хорошо справляется с креативными идеями и анализом текста." },
+            { "name": "YandexGPT", "type": "russian", "price": "paid", "desc": "Быстрый поиск идей с интеграцией в экосистему Яндекса." },
+            { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Универсальный помощник для генерации списков подарков." }
+        ]
     },
     {
         "id": 2,
@@ -14,8 +18,12 @@
         "category": "Работа",
         "description": "Подскажем инструмент и подход",
         "tags": ["free", "foreign"],
-        "image": "code.png",
-        "link": "#"
+        "image": "assets/images/code.png",
+        "tools": [
+            { "name": "GitHub Copilot", "type": "foreign", "price": "paid", "desc": "Лучший автокомплит для написания кода прямо в редакторе." },
+            { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Поможет найти баг или написать функцию с нуля." },
+            { "name": "Yandex Code Assistant", "type": "russian", "price": "free", "desc": "Российский аналог для автодополнения кода." }
+        ]
     },
     {
         "id": 3,
@@ -23,8 +31,12 @@
         "category": "Творчество",
         "description": "Подскажем лучшие нейросети для генерации иллюстраций и картинок",
         "tags": ["paid", "russian"],
-        "image": "palette.png",
-        "link": "#"
+        "image": "assets/images/palette.png",
+        "tools": [
+            { "name": "Kandinsky", "type": "russian", "price": "free", "desc": "Отличная российская модель для генерации артов." },
+            { "name": "Midjourney", "type": "foreign", "price": "paid", "desc": "Эталон качества, но требует оплаты и VPN." },
+            { "name": "Шедеврум", "type": "russian", "price": "free", "desc": "Бесплатная генерация картинок от Яндекса." }
+        ]
     },
     {
         "id": 4,
@@ -32,8 +44,12 @@
         "category": "Работа",
         "description": "Приведите договор или отчет в порядок: проверка орфографии и стилистики",
         "tags": ["paid", "russian"],
-        "image": "Document.png", 
-        "link": "#"
+        "image": "assets/images/document.png", 
+        "tools": [
+            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Может переписать текст в официально-деловом стиле." },
+            { "name": "Яндекс 360 с Алисой", "type": "russian", "price": "paid", "desc": "Встроенный ИИ для работы с текстом и документами." },
+            { "name": "Notion AI", "type": "foreign", "price": "paid", "desc": "Удобен для структурирования заметок и отчетов." }
+        ]
     },
     {
         "id": 5,
@@ -41,8 +57,12 @@
         "category": "Работа",
         "description": "Опишите тему — нейросеть соберет структуру и тексты для слайдов",
         "tags": ["free", "russian"],
-        "image": "whiteboard.png",
-        "link": "#"
+        "image": "assets/images/whiteboard.png",
+        "tools": [
+            { "name": "Gamma.app", "type": "foreign", "price": "free", "desc": "Генерирует красивые слайды по текстовому описанию." },
+            { "name": "YandexGPT", "type": "russian", "price": "free", "desc": "Поможет составить план и текст для каждого слайда." },
+            { "name": "Tome", "type": "foreign", "price": "paid", "desc": "Продвинутая генерация презентаций с картинками." }
+        ]
     },
     {
         "id": 6,
@@ -50,17 +70,25 @@
         "category": "Работа",
         "description": "Превратите запись лекции или созвона в удобный текстовый транскрипт",
         "tags": ["paid", "foreign"],
-        "image": "film-camera.png",
-        "link": "#"
+        "image": "assets/images/film-camera.png",
+        "tools": [
+            { "name": "Whisper (OpenAI)", "type": "foreign", "price": "free", "desc": "Лучшая модель для распознавания речи, есть бесплатные веб-версии." },
+            { "name": "Notta", "type": "foreign", "price": "paid", "desc": "Сервис с хорошей точностью и разделением по спикерам." },
+            { "name": "MTS Link AI", "type": "russian", "price": "paid", "desc": "Встроенная расшифровка встреч в российском сервисе." }
+        ]
     },
-    {
+        {
         "id": 7,
         "title": "Готовка по рецепту",
         "category": "Быт",
-        "description": "Подберём рецепт из того, что есть в холодильнике",
+        "description": "Подберём рецепт из того, что есть в холодильнике, или сгенерируем блюдо по фото",
         "tags": ["free", "russian"],
-        "image": "pancakes.png",
-        "link": "#"
+        "image": "assets/images/pancakes.png",
+        "tools": [
+            { "name": "Сайт «Повар.ру»", "type": "russian", "price": "free", "desc": "Огромная база рецептов с фильтром по ингредиентам, которые есть дома." },
+            { "name": "Яндекс (Алиса)", "type": "russian", "price": "free", "desc": "Задайте вопрос голосом: «Что приготовить из курицы и картошки?» — Алиса найдёт рецепты." },
+            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Перечислите продукты в чате, и нейросеть придумает пошаговый рецепт." }
+        ]
     },
     {
         "id": 8,
@@ -68,8 +96,12 @@
         "category": "Маркетинг",
         "description": "Пост, описание товара или поздравление — подберём инструмент",
         "tags": ["free", "russian"],
-        "image": "assets/images/gift.jpg",
-        "link": "#"
+        "image": "assets/images/Social Media.png",
+        "tools": [
+            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Хорошо пишет посты в разных тональностях." },
+            { "name": "YandexGPT", "type": "russian", "price": "free", "desc": "Может предложить вирусные заголовки и идеи." },
+            { "name": "ReText.AI", "type": "russian", "price": "paid", "desc": "Российский сервис для рерайта и генерации текстов." }
+        ]
     },
     {
         "id": 9,
@@ -77,7 +109,11 @@
         "category": "Работа",
         "description": "Адаптируем текст под другой язык с учётом культурных особенностей",
         "tags": ["free", "foreign"],
-        "image": "assets/images/palette.png",
-        "link": "#"
-    },
+        "image": "assets/images/quillandinkpot.png",
+        "tools": [
+            { "name": "DeepL", "type": "foreign", "price": "free", "desc": "Лучший машинный переводчик, сохраняет стиль текста." },
+            { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Может перевести текст и адаптировать его под культуру." },
+            { "name": "Yandex Translate", "type": "russian", "price": "free", "desc": "Быстрый и качественный перевод для русского языка." }
+        ]
+    }
 ]

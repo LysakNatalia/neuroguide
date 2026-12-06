@@ -2,7 +2,22 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('Скрипты НейроГид успешно загружены!');
 
     // =========================================
-    // 1. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+    // 1. РЕЗЕРВНЫЕ ДАННЫЕ (Если JSON заблокирован)
+    // =========================================
+    const fallbackData = [
+        { id: 1, title: "Подобрать подарок", description: "Опишите получателя — получите идеи и сценарий подбора", tags: ["paid", "russian"], image: "assets/images/gift.jpg", tools: [{ name: "GigaChat", type: "russian", price: "free", desc: "Хорошо справляется с креативными идеями" }, { name: "YandexGPT", type: "russian", price: "paid", desc: "Быстрый поиск идей" }] },
+        { id: 2, title: "Написать код", description: "Подскажем инструмент и подход", tags: ["free", "foreign"], image: "assets/images/code.png", tools: [{ name: "GitHub Copilot", type: "foreign", price: "paid", desc: "Лучший автокомплит" }, { name: "ChatGPT", type: "foreign", price: "free", desc: "Поможет найти баг" }] },
+        { id: 3, title: "Иллюстрации по описанию", description: "Подскажем лучшие нейросети для генерации иллюстраций", tags: ["paid", "russian"], image: "assets/images/palette.png", tools: [{ name: "Kandinsky", type: "russian", price: "free", desc: "Отличная модель" }, { name: "Midjourney", type: "foreign", price: "paid", desc: "Эталон качества" }] },
+        { id: 4, title: "Редактирование документов", description: "Приведите договор или отчет в порядок", tags: ["paid", "russian"], image: "assets/images/document.png", tools: [{ name: "GigaChat", type: "russian", price: "free", desc: "Перепишет текст" }] },
+        { id: 5, title: "Создать презентацию", description: "Опишите тему — нейросеть соберет структуру", tags: ["free", "russian"], image: "assets/images/whiteboard.png", tools: [{ name: "Gamma.app", type: "foreign", price: "free", desc: "Красивые слайды" }, { name: "YandexGPT", type: "russian", price: "free", desc: "Составит план" }] },
+        { id: 6, title: "Расшифровка аудио и видео", description: "Превратите запись в удобный текстовый транскрипт", tags: ["paid", "foreign"], image: "assets/images/film-camera.png", tools: [{ name: "Whisper", type: "foreign", price: "free", desc: "Лучшая модель" }] },
+        { id: 7, title: "Готовка по рецепту", description: "Подберём рецепт из того, что есть в холодильнике", tags: ["free", "russian"], image: "assets/images/pancakes.png", tools: [{ name: "Шедеврум", type: "russian", price: "free", desc: "Сгенерирует фото" }, { name: "GigaChat", type: "russian", price: "free", desc: "Составит рецепт" }] },
+        { id: 8, title: "Написать текст для соцсетей", description: "Пост, описание товара или поздравление", tags: ["free", "russian"], image: "assets/images/Social Media.png", tools: [{ name: "GigaChat", type: "russian", price: "free", desc: "Пишет посты" }] },
+        { id: 9, title: "Перевод и локализация", description: "Адаптируем текст под другой язык", tags: ["free", "foreign"], image: "assets/images/quillandinkpot.png", tools: [{ name: "DeepL", type: "foreign", price: "free", desc: "Лучший переводчик" }] }
+    ];
+
+    // =========================================
+    // 2. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
     // =========================================
     const cardsContainer = document.getElementById('cards-container');
     const searchInput = document.getElementById('search-input');
@@ -10,15 +25,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const noResultsMsg = document.getElementById('no-results');
     const btnRefresh = document.querySelector('.js-btn-refresh');
     
-    // Элементы модального окна карточки
     const modalOverlay = document.getElementById('modal-overlay');
     const modalClose = document.getElementById('modal-close');
     const modalImg = document.getElementById('modal-img');
     const modalTitle = document.getElementById('modal-title');
     const modalDesc = document.getElementById('modal-desc');
-    const modalRatingVal = document.getElementById('modal-rating-val');
+    const modalToolsList = document.getElementById('modal-tools-list'); 
 
-    // Переменные для кастомных окон предупреждений
     const alertOverlay = document.getElementById('alert-overlay');
     const alertTitle = document.getElementById('alert-title');
     const alertMessage = document.getElementById('alert-message');
@@ -26,13 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const alertCancelBtn = document.getElementById('alert-cancel');
     let confirmCallback = null;
 
-    // Глобальное хранилище всех загруженных карточек
     let allCardsData = [];
-    // Флаг: показываем ли мы сейчас случайную подборку или результаты поиска/фильтра
-    let isShowingRandom = true; 
 
     // =========================================
-    // 2. КАСТОМНЫЕ ОКНА
+    // 3. КАСТОМНЫЕ ОКНА
     // =========================================
     function showAlert(title, message) {
         alertTitle.innerText = title; alertMessage.innerText = message;
@@ -57,19 +67,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.target === alertOverlay) { alertOverlay.classList.remove('active'); confirmCallback = null; }
     });
 
-    // Кнопки в шапке
     document.querySelector('.js-btn-login')?.addEventListener('click', (e) => {
-        e.preventDefault(); showAlert('Вход недоступен', 'Извините, сейчас эта функция не работает. Личный кабинет находится в разработке.');
+        e.preventDefault(); showAlert('Вход недоступен', 'Извините, сейчас эта функция не работает.');
     });
     document.querySelector('.js-btn-history')?.addEventListener('click', (e) => {
-        e.preventDefault(); showAlert('История недоступна', 'История ваших запросов пока недоступна.');
+        e.preventDefault(); showAlert('История недоступна', 'История пока недоступна.');
     });
     document.querySelector('.js-btn-new-chat')?.addEventListener('click', (e) => {
         e.preventDefault(); 
-        showConfirm('Новый чат', 'Внимание: так как личный кабинет сейчас недоступен, при создании нового чата текущий чат будет стерт. Продолжить?', () => console.log('Чат создан'));
+        showConfirm('Новый чат', 'Текущий чат будет стерт. Продолжить?', () => console.log('Чат создан'));
     });
 
-    // Выпадающее окно фильтров
     const btnFilter = document.querySelector('.btn-filter');
     const filterDropdown = document.getElementById('filter-dropdown');
     if (btnFilter && filterDropdown) {
@@ -84,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 3. ЗАГРУЗКА ДАННЫХ ИЗ JSON (FETCH)
+    // 4. ЗАГРУЗКА ДАННЫХ С ЗАЩИТОЙ
     // =========================================
     async function loadCards() {
         try {
@@ -92,25 +100,18 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`);
             
             allCardsData = await response.json();
-            
-            // При первой загрузке показываем 6 случайных карточек
+            console.log('Данные загружены из JSON');
             showRandomCards();
 
         } catch (error) {
-            console.error('Ошибка при загрузке карточек:', error);
-            if (cardsContainer) {
-                cardsContainer.innerHTML = `
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: #fff; border-radius: 16px; border: 1px solid #8D8179;">
-                        <h3 style="color: #d9534f; margin-bottom: 10px;">Не удалось загрузить данные</h3>
-                        <p style="color: #596047;">Пожалуйста, проверьте подключение к интернету или попробуйте позже.</p>
-                    </div>
-                `;
-            }
+            console.warn('Fetch заблокирован (file://). Используем резервные данные.', error);
+            allCardsData = fallbackData; // Если JSON не загрузился, берем данные из кода
+            showRandomCards();
         }
     }
 
     // =========================================
-    // 4. ОТРИСОВКА КАРТОЧЕК
+    // 5. ОТРИСОВКА КАРТОЧЕК
     // =========================================
     function renderCards(cardsData) {
         if (!cardsContainer) return;
@@ -131,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             card.innerHTML = `
                 <div class="card-image-wrapper">
-                    <img src="${item.image}" alt="${item.title}" class="card-img">
+                    <img src="${item.image}" alt="${item.title}" class="card-img" onerror="this.style.opacity='0'">
                 </div>
                 <div class="card-content">
                     <h3>${item.title}</h3>
@@ -146,26 +147,45 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
 
+            card.addEventListener('click', () => openCardModal(item));
             cardsContainer.appendChild(card);
         });
-
-        attachCardEvents();
     }
 
     // =========================================
-    // 5. СОБЫТИЯ ДЛЯ КАРТОЧЕК (МОДАЛЬНОЕ ОКНО)
+    // 6. ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
     // =========================================
-    function attachCardEvents() {
-        const cards = document.querySelectorAll('.card');
-        cards.forEach(card => {
-            card.addEventListener('click', () => {
-                modalImg.src = card.querySelector('.card-img').src;
-                modalTitle.innerText = card.querySelector('h3').innerText;
-                modalDesc.innerText = card.querySelector('p').innerText;
-                modalRatingVal.innerText = card.querySelector('.rating-value').innerText;
-                modalOverlay.classList.add('active');
+    function openCardModal(item) {
+        modalImg.src = item.image;
+        modalTitle.innerText = item.title;
+        modalDesc.innerText = item.description;
+        modalToolsList.innerHTML = ''; 
+
+        const activeFilters = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
+        let suitableTools = item.tools || [];
+        
+        if (activeFilters.length > 0) {
+            suitableTools = suitableTools.filter(tool => {
+                return activeFilters.every(filter => {
+                    return tool.type === filter || tool.price === filter;
+                });
             });
-        });
+        }
+
+        if (suitableTools.length === 0) {
+            modalToolsList.innerHTML = `<li><span class="tool-desc" style="color: #d9534f;">К сожалению, под выбранные фильтры нет подходящих инструментов.</span></li>`;
+        } else {
+            suitableTools.forEach(tool => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span class="tool-name">${tool.name}</span>
+                    <span class="tool-desc">${tool.desc}</span>
+                `;
+                modalToolsList.appendChild(li);
+            });
+        }
+
+        modalOverlay.classList.add('active');
     }
 
     if (modalClose) modalClose.addEventListener('click', () => modalOverlay.classList.remove('active'));
@@ -174,33 +194,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 6. ЛОГИКА СЛУЧАЙНОЙ ПОДБОРКИ (6 ШТУК)
+    // 7. СЛУЧАЙНАЯ ПОДБОРКА И ПОИСК
     // =========================================
     function showRandomCards() {
-        isShowingRandom = true;
-        // Перемешиваем копию массива
-        const shuffled = [...allCardsData].sort(() => 0.5 - Math.random());
-        // Берем первые 6
+        const shuffled = [...allCardsData];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
         const randomSix = shuffled.slice(0, 6);
         renderCards(randomSix);
     }
 
-    // Обработчик кнопки "Обновить подборку"
     if (btnRefresh) {
         btnRefresh.addEventListener('click', () => {
-            // Очищаем поиск и фильтры при обновлении
             if (searchInput) searchInput.value = '';
             checkboxes.forEach(cb => cb.checked = false);
-            
             showRandomCards();
         });
     }
 
-    // =========================================
-    // 7. ПОИСК И ФИЛЬТРАЦИЯ (ПО ВСЕЙ БАЗЕ)
-    // =========================================
     function filterCards() {
         if (!searchInput) return;
-
         const searchText = searchInput.value.toLowerCase().trim();
-        const activeFilters = Array.from(checkboxes
+        const activeFilters = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
+
+        if (searchText === '' && activeFilters.length === 0) {
+            showRandomCards();
+            return;
+        }
+
+        const filteredData = allCardsData.filter(item => {
+            const title = item.title.toLowerCase();
+            const categories = item.tags;
+            const matchesSearch = title.includes(searchText);
+            const matchesFilters = activeFilters.length === 0 || activeFilters.every(f => categories.includes(f));
+            return matchesSearch && matchesFilters;
+        });
+
+        renderCards(filteredData);
+    }
+
+    if (searchInput) searchInput.addEventListener('input', filterCards);
+    checkboxes.forEach(cb => cb.addEventListener('change', filterCards));
+
+    // СТАРТ
+    loadCards();
+});

@@ -97,7 +97,7 @@
                     По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
                 </p>
                 
-                <!-- Кнопка обновить (теперь активна) -->
+                <!-- Кнопка обновить (активна) -->
                 <button class="btn-refresh js-btn-refresh" aria-label="Обновить подборку">
                     <img src="assets/images/icon-refresh.png" alt="Иконка обновления">
                 </button>
@@ -117,11 +117,23 @@
             <button class="modal-close" id="modal-close" aria-label="Закрыть окно">&times;</button>
             <img src="" alt="" class="modal-img" id="modal-img">
             <h2 id="modal-title">Заголовок</h2>
-            <p id="modal-desc">Описание...</p>
-            <div class="modal-rating">
-                <strong>Оценка:</strong> <span id="modal-rating-val">4.5</span> ★
+            <p id="modal-desc" style="margin-bottom: 10px;">Описание...</p>
+            
+            <!-- Блок с рекомендованными инструментами -->
+            <div class="modal-tools-section">
+                <h3>Рекомендуемые инструменты:</h3>
+                <ul id="modal-tools-list" class="modal-tools-list">
+                    <!-- Сюда будут подставляться инструменты через JS -->
+                </ul>
             </div>
-            <button class="btn-primary">Перейти к инструменту</button>
+
+            <!-- Блок с заглушкой для промпта -->
+            <div class="modal-prompt-section">
+                <h3>Готовый промпт:</h3>
+                <p class="prompt-placeholder">К сожалению, на данный момент нейросеть недоступна, поэтому мы не можем предоставить готовый промпт под вашу задачу.</p>
+            </div>
+
+            <button class="btn-primary" style="margin-top: 20px;">Перейти к инструменту</button>
         </div>
     </div>
 

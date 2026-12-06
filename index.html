@@ -87,62 +87,9 @@
         <!-- Секция с карточками -->
         <section class="cards-section">
             <div class="cards-wrapper">
+                <!-- Контейнер для динамической загрузки карточек -->
                 <div class="cards-container" id="cards-container">
-                    
-                    <!-- Карточка 1: Подарок -->
-                    <article class="card" data-category="paid russian" data-title="Подобрать подарок">
-                        <div class="card-image-wrapper">
-                            <img src="assets/images/gift.jpg" alt="Коробка с подарком" class="card-img">
-                        </div>
-                        <div class="card-content">
-                            <h3>Подобрать подарок</h3>
-                            <p>Опишите получателя — получите идеи и сценарий подбора</p>
-                            <div class="card-footer">
-                                <span class="card-label">Оценка:</span>
-                                <div class="card-rating">
-                                    <span class="rating-value">4.5</span>
-                                    <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Карточка 2: Код -->
-                    <article class="card" data-category="free foreign" data-title="Написать код">
-                        <div class="card-image-wrapper">
-                            <img src="assets/images/code.png" alt="Компьютер с кодом" class="card-img">
-                        </div>
-                        <div class="card-content">
-                            <h3>Написать код</h3>
-                            <p>Подскажем инструмент и подход</p>
-                            <div class="card-footer">
-                                <span class="card-label">Оценка:</span>
-                                <div class="card-rating">
-                                    <span class="rating-value">4.5</span>
-                                    <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Карточка 3: Иллюстрации -->
-                    <article class="card" data-category="paid russian" data-title="Иллюстрации по описанию">
-                        <div class="card-image-wrapper">
-                            <img src="assets/images/palette.png" alt="Палитра с красками" class="card-img">
-                        </div>
-                        <div class="card-content">
-                            <h3>Иллюстрации по описанию</h3>
-                            <p>Подскажем лучшие нейросети для генерации иллюстраций и картинок</p>
-                            <div class="card-footer">
-                                <span class="card-label">Оценка:</span>
-                                <div class="card-rating">
-                                    <span class="rating-value">4.5</span>
-                                    <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
+                    <!-- Карточки будут загружены сюда через JavaScript -->
                 </div>
 
                 <!-- Сообщение, если ничего не найдено -->
@@ -150,20 +97,21 @@
                     По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
                 </p>
                 
-                <!-- Кнопка обновить (пока неактивна) -->
-                <button class="btn-refresh" disabled aria-label="Обновить подборку">
+                <!-- Кнопка обновить (теперь активна) -->
+                <button class="btn-refresh js-btn-refresh" aria-label="Обновить подборку">
                     <img src="assets/images/icon-refresh.png" alt="Иконка обновления">
                 </button>
             </div>
         </section>
     </main>
 
+    <!-- Подвал -->
     <footer class="site-footer" id="contacts">
         <h2>Контакты</h2>
         <p class="footer-year">2026</p>
     </footer>
 
-    <!-- Модальное окно подробностей -->
+    <!-- Модальное окно подробностей карточки -->
     <div class="modal-overlay" id="modal-overlay">
         <div class="modal-content">
             <button class="modal-close" id="modal-close" aria-label="Закрыть окно">&times;</button>
@@ -176,15 +124,14 @@
             <button class="btn-primary">Перейти к инструменту</button>
         </div>
     </div>
+
     <!-- Модальное окно для предупреждений (Войти, Новый чат) -->
     <div class="modal-overlay" id="alert-overlay">
         <div class="modal-content alert-content">
             <h2 id="alert-title">Заголовок</h2>
             <p id="alert-message">Текст сообщения...</p>
             <div class="alert-buttons">
-                <!-- Кнопка "Отмена" (скрыта по умолчанию) -->
                 <button class="btn-secondary" id="alert-cancel" style="display: none;">Отмена</button>
-                <!-- Кнопка подтверждения -->
                 <button class="btn-primary" id="alert-ok">ОК</button>
             </div>
         </div>

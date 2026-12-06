@@ -1,11 +1,83 @@
-{
-  "cards": [
+[
     {
-      "id": 1,
-      "title": "Подобрать подарок",
-      "description": "Опишите получателя — получите идеи и сценарий подбора",
-      "rating": 4.5,
-      "category": "life"
-    }
-  ]
-}
+        "id": 1,
+        "title": "Подобрать подарок",
+        "category": "Личные задачи",
+        "description": "Опишите получателя — получите идеи и сценарий подбора",
+        "tags": ["paid", "russian"],
+        "image": "gift.jpg",
+        "link": "#"
+    },
+    {
+        "id": 2,
+        "title": "Написать код",
+        "category": "Работа",
+        "description": "Подскажем инструмент и подход",
+        "tags": ["free", "foreign"],
+        "image": "code.png",
+        "link": "#"
+    },
+    {
+        "id": 3,
+        "title": "Иллюстрации по описанию",
+        "category": "Творчество",
+        "description": "Подскажем лучшие нейросети для генерации иллюстраций и картинок",
+        "tags": ["paid", "russian"],
+        "image": "palette.png",
+        "link": "#"
+    },
+    {
+        "id": 4,
+        "title": "Редактирование документов",
+        "category": "Работа",
+        "description": "Приведите договор или отчет в порядок: проверка орфографии и стилистики",
+        "tags": ["paid", "russian"],
+        "image": "Document.png", 
+        "link": "#"
+    },
+    {
+        "id": 5,
+        "title": "Создать презентацию",
+        "category": "Работа",
+        "description": "Опишите тему — нейросеть соберет структуру и тексты для слайдов",
+        "tags": ["free", "russian"],
+        "image": "whiteboard.png",
+        "link": "#"
+    },
+    {
+        "id": 6,
+        "title": "Расшифровка аудио и видео",
+        "category": "Работа",
+        "description": "Превратите запись лекции или созвона в удобный текстовый транскрипт",
+        "tags": ["paid", "foreign"],
+        "image": "film-camera.png",
+        "link": "#"
+    },
+    {
+        "id": 7,
+        "title": "Готовка по рецепту",
+        "category": "Быт",
+        "description": "Подберём рецепт из того, что есть в холодильнике",
+        "tags": ["free", "russian"],
+        "image": "pancakes.png",
+        "link": "#"
+    },
+    {
+        "id": 8,
+        "title": "Написать текст для соцсетей",
+        "category": "Маркетинг",
+        "description": "Пост, описание товара или поздравление — подберём инструмент",
+        "tags": ["free", "russian"],
+        "image": "assets/images/gift.jpg",
+        "link": "#"
+    },
+    {
+        "id": 9,
+        "title": "Перевод и локализация",
+        "category": "Работа",
+        "description": "Адаптируем текст под другой язык с учётом культурных особенностей",
+        "tags": ["free", "foreign"],
+        "image": "assets/images/palette.png",
+        "link": "#"
+    },
+]

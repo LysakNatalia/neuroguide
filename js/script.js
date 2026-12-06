@@ -1,107 +1,80 @@
 document.addEventListener('DOMContentLoaded', () => {
     console.log('Скрипты НейроГид успешно загружены!');
 
+    // =========================================
+    // 1. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+    // =========================================
+    const cardsContainer = document.getElementById('cards-container');
+    const searchInput = document.getElementById('search-input');
+    const checkboxes = document.querySelectorAll('.filter-checkbox input');
+    const noResultsMsg = document.getElementById('no-results');
+    const btnRefresh = document.querySelector('.js-btn-refresh');
+    
+    // Элементы модального окна карточки
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalClose = document.getElementById('modal-close');
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalRatingVal = document.getElementById('modal-rating-val');
+
+    // Переменные для кастомных окон предупреждений
     const alertOverlay = document.getElementById('alert-overlay');
     const alertTitle = document.getElementById('alert-title');
     const alertMessage = document.getElementById('alert-message');
     const alertOkBtn = document.getElementById('alert-ok');
     const alertCancelBtn = document.getElementById('alert-cancel');
+    let confirmCallback = null;
 
-    let confirmCallback = null; // Сюда сохраняем действие при нажатии "ОК"
+    // Глобальное хранилище всех загруженных карточек
+    let allCardsData = [];
+    // Флаг: показываем ли мы сейчас случайную подборку или результаты поиска/фильтра
+    let isShowingRandom = true; 
 
-    // Функция для простого уведомления (аналог alert)
+    // =========================================
+    // 2. КАСТОМНЫЕ ОКНА
+    // =========================================
     function showAlert(title, message) {
-        alertTitle.innerText = title;
-        alertMessage.innerText = message;
-        
-        alertCancelBtn.style.display = 'none'; // Прячем кнопку Отмена
-        alertOkBtn.innerText = 'ОК';           // Текст кнопки
-        
-        confirmCallback = null; 
-        
-        alertOverlay.classList.add('active');
+        alertTitle.innerText = title; alertMessage.innerText = message;
+        alertCancelBtn.style.display = 'none'; alertOkBtn.innerText = 'ОК';
+        confirmCallback = null; alertOverlay.classList.add('active');
     }
 
-    // Функция для вопроса с выбором (аналог confirm)
     function showConfirm(title, message, onConfirm) {
-        alertTitle.innerText = title;
-        alertMessage.innerText = message;
-        
-        alertCancelBtn.style.display = 'block'; // Показываем кнопку Отмена
-        alertOkBtn.innerText = 'Продолжить';    // Текст кнопки
-        
-        confirmCallback = onConfirm; 
-        
-        alertOverlay.classList.add('active');
+        alertTitle.innerText = title; alertMessage.innerText = message;
+        alertCancelBtn.style.display = 'block'; alertOkBtn.innerText = 'Продолжить';
+        confirmCallback = onConfirm; alertOverlay.classList.add('active');
     }
 
-    // Обработчики кнопок окна
-    if (alertOkBtn) {
-        alertOkBtn.addEventListener('click', () => {
-            alertOverlay.classList.remove('active');
-            if (confirmCallback) {
-                confirmCallback(); // Выполняем действие при подтверждении
-                confirmCallback = null;
-            }
-        });
-    }
+    if (alertOkBtn) alertOkBtn.addEventListener('click', () => {
+        alertOverlay.classList.remove('active');
+        if (confirmCallback) { confirmCallback(); confirmCallback = null; }
+    });
+    if (alertCancelBtn) alertCancelBtn.addEventListener('click', () => {
+        alertOverlay.classList.remove('active'); confirmCallback = null;
+    });
+    if (alertOverlay) alertOverlay.addEventListener('click', (event) => {
+        if (event.target === alertOverlay) { alertOverlay.classList.remove('active'); confirmCallback = null; }
+    });
 
-    if (alertCancelBtn) {
-        alertCancelBtn.addEventListener('click', () => {
-            alertOverlay.classList.remove('active');
-            confirmCallback = null;
-        });
-    }
+    // Кнопки в шапке
+    document.querySelector('.js-btn-login')?.addEventListener('click', (e) => {
+        e.preventDefault(); showAlert('Вход недоступен', 'Извините, сейчас эта функция не работает. Личный кабинет находится в разработке.');
+    });
+    document.querySelector('.js-btn-history')?.addEventListener('click', (e) => {
+        e.preventDefault(); showAlert('История недоступна', 'История ваших запросов пока недоступна.');
+    });
+    document.querySelector('.js-btn-new-chat')?.addEventListener('click', (e) => {
+        e.preventDefault(); 
+        showConfirm('Новый чат', 'Внимание: так как личный кабинет сейчас недоступен, при создании нового чата текущий чат будет стерт. Продолжить?', () => console.log('Чат создан'));
+    });
 
-    if (alertOverlay) {
-        alertOverlay.addEventListener('click', (event) => {
-            if (event.target === alertOverlay) {
-                alertOverlay.classList.remove('active');
-                confirmCallback = null;
-            }
-        });
-    }
-
-    // 1. Обработка кнопки "Войти"
-    const btnLogin = document.querySelector('.js-btn-login');
-    if (btnLogin) {
-        btnLogin.addEventListener('click', (event) => {
-            event.preventDefault(); 
-            showAlert('Вход недоступен', 'Извините, сейчас эта функция не работает. Личный кабинет находится в разработке.');
-        });
-    }
-    // 2. Обработка кнопок "История" и "Новый чат"
-    const btnHistory = document.querySelector('.js-btn-history');
-    if (btnHistory) {
-        btnHistory.addEventListener('click', (event) => {
-            event.preventDefault();
-            showAlert('История недоступна', 'История ваших запросов пока недоступна, так как личный кабинет находится в разработке.');
-        });
-    }
-
-    const btnNewChat = document.querySelector('.js-btn-new-chat');
-    if (btnNewChat) {
-        btnNewChat.addEventListener('click', (event) => {
-            event.preventDefault(); 
-            showConfirm(
-                'Создание нового чата', 
-                'Внимание: так как личный кабинет сейчас недоступен, при создании нового чата текущий чат будет стерт. Продолжить?',
-                () => {
-                    console.log('Пользователь подтвердил создание нового чата.');
-                    
-                }
-            );
-        });
-    }
-
-    // Логика выпадающего окна фильтров
-
+    // Выпадающее окно фильтров
     const btnFilter = document.querySelector('.btn-filter');
     const filterDropdown = document.getElementById('filter-dropdown');
     if (btnFilter && filterDropdown) {
         btnFilter.addEventListener('click', (event) => {
-            event.stopPropagation();
-            filterDropdown.classList.toggle('active');
+            event.stopPropagation(); filterDropdown.classList.toggle('active');
         });
         document.addEventListener('click', (event) => {
             if (!filterDropdown.contains(event.target) && !btnFilter.contains(event.target)) {
@@ -110,64 +83,124 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    //ФИЛЬТРАЦИЯ И ПОИСК КАРТОЧЕК
-    const searchInput = document.getElementById('search-input');
-    const checkboxes = document.querySelectorAll('.filter-checkbox input');
-    const cards = document.querySelectorAll('.card');
-    const noResultsMsg = document.getElementById('no-results');
+    // =========================================
+    // 3. ЗАГРУЗКА ДАННЫХ ИЗ JSON (FETCH)
+    // =========================================
+    async function loadCards() {
+        try {
+            const response = await fetch('data/data.json');
+            if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`);
+            
+            allCardsData = await response.json();
+            
+            // При первой загрузке показываем 6 случайных карточек
+            showRandomCards();
 
-    function filterCards() {
-        if (!searchInput) return;
-        const searchText = searchInput.value.toLowerCase().trim();
-        const activeFilters = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            const title = card.getAttribute('data-title').toLowerCase();
-            const categories = card.getAttribute('data-category').split(' ');
-            const matchesSearch = title.includes(searchText);
-            const matchesFilters = activeFilters.length === 0 || activeFilters.every(f => categories.includes(f));
-
-            if (matchesSearch && matchesFilters) {
-                card.classList.remove('hidden');
-                visibleCount++;
-            } else {
-                card.classList.add('hidden');
+        } catch (error) {
+            console.error('Ошибка при загрузке карточек:', error);
+            if (cardsContainer) {
+                cardsContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: #fff; border-radius: 16px; border: 1px solid #8D8179;">
+                        <h3 style="color: #d9534f; margin-bottom: 10px;">Не удалось загрузить данные</h3>
+                        <p style="color: #596047;">Пожалуйста, проверьте подключение к интернету или попробуйте позже.</p>
+                    </div>
+                `;
             }
-        });
-
-        if (noResultsMsg) {
-            noResultsMsg.style.display = (visibleCount === 0) ? 'block' : 'none';
         }
     }
 
-    if (searchInput) searchInput.addEventListener('input', filterCards);
-    checkboxes.forEach(cb => cb.addEventListener('change', filterCards));
+    // =========================================
+    // 4. ОТРИСОВКА КАРТОЧЕК
+    // =========================================
+    function renderCards(cardsData) {
+        if (!cardsContainer) return;
+        cardsContainer.innerHTML = ''; 
 
-    const modalOverlay = document.getElementById('modal-overlay');
-    const modalClose = document.getElementById('modal-close');
-    const modalImg = document.getElementById('modal-img');
-    const modalTitle = document.getElementById('modal-title');
-    const modalDesc = document.getElementById('modal-desc');
-    const modalRatingVal = document.getElementById('modal-rating-val');
+        if (cardsData.length === 0) {
+            if (noResultsMsg) noResultsMsg.style.display = 'block';
+            return;
+        } else {
+            if (noResultsMsg) noResultsMsg.style.display = 'none';
+        }
 
-    cards.forEach(card => {
-        card.addEventListener('click', () => {
-            modalImg.src = card.querySelector('.card-img').src;
-            modalTitle.innerText = card.querySelector('h3').innerText;
-            modalDesc.innerText = card.querySelector('p').innerText;
-            modalRatingVal.innerText = card.querySelector('.rating-value').innerText;
+        cardsData.forEach(item => {
+            const card = document.createElement('article');
+            card.className = 'card';
+            card.setAttribute('data-category', item.tags.join(' '));
+            card.setAttribute('data-title', item.title);
 
-            modalOverlay.classList.add('active');
+            card.innerHTML = `
+                <div class="card-image-wrapper">
+                    <img src="${item.image}" alt="${item.title}" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3>${item.title}</h3>
+                    <p>${item.description}</p>
+                    <div class="card-footer">
+                        <span class="card-label">Оценка:</span>
+                        <div class="card-rating">
+                            <span class="rating-value">4.5</span>
+                            <img src="assets/images/icon-star.png" alt="Звезда" class="star-icon">
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            cardsContainer.appendChild(card);
         });
+
+        attachCardEvents();
+    }
+
+    // =========================================
+    // 5. СОБЫТИЯ ДЛЯ КАРТОЧЕК (МОДАЛЬНОЕ ОКНО)
+    // =========================================
+    function attachCardEvents() {
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                modalImg.src = card.querySelector('.card-img').src;
+                modalTitle.innerText = card.querySelector('h3').innerText;
+                modalDesc.innerText = card.querySelector('p').innerText;
+                modalRatingVal.innerText = card.querySelector('.rating-value').innerText;
+                modalOverlay.classList.add('active');
+            });
+        });
+    }
+
+    if (modalClose) modalClose.addEventListener('click', () => modalOverlay.classList.remove('active'));
+    if (modalOverlay) modalOverlay.addEventListener('click', (event) => {
+        if (event.target === modalOverlay) modalOverlay.classList.remove('active');
     });
 
-    if (modalClose) {
-        modalClose.addEventListener('click', () => modalOverlay.classList.remove('active'));
+    // =========================================
+    // 6. ЛОГИКА СЛУЧАЙНОЙ ПОДБОРКИ (6 ШТУК)
+    // =========================================
+    function showRandomCards() {
+        isShowingRandom = true;
+        // Перемешиваем копию массива
+        const shuffled = [...allCardsData].sort(() => 0.5 - Math.random());
+        // Берем первые 6
+        const randomSix = shuffled.slice(0, 6);
+        renderCards(randomSix);
     }
-    if (modalOverlay) {
-        modalOverlay.addEventListener('click', (event) => {
-            if (event.target === modalOverlay) modalOverlay.classList.remove('active');
+
+    // Обработчик кнопки "Обновить подборку"
+    if (btnRefresh) {
+        btnRefresh.addEventListener('click', () => {
+            // Очищаем поиск и фильтры при обновлении
+            if (searchInput) searchInput.value = '';
+            checkboxes.forEach(cb => cb.checked = false);
+            
+            showRandomCards();
         });
     }
-});
+
+    // =========================================
+    // 7. ПОИСК И ФИЛЬТРАЦИЯ (ПО ВСЕЙ БАЗЕ)
+    // =========================================
+    function filterCards() {
+        if (!searchInput) return;
+
+        const searchText = searchInput.value.toLowerCase().trim();
+        const activeFilters = Array.from(checkboxes

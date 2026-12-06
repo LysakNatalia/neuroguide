@@ -1,4 +1,6 @@
-/*Визуальная система */
+/* =========================================
+   CSS-ПЕРЕМЕННЫЕ (Визуальная система)
+   ========================================= */
 :root {
     --color-bg-main: #EBE8DC;
     --color-bg-card: #FFFFFF;
@@ -20,7 +22,9 @@
     --shadow-input: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-/*БАЗОВЫЙ СБРОС*/
+/* =========================================
+   БАЗОВЫЙ СБРОС
+   ========================================= */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -47,7 +51,9 @@ img {
     display: block;
 }
 
-/*ШАПКА (Header) */
+/* =========================================
+   ШАПКА (Header)
+   ========================================= */
 .site-header {
     background-color: var(--color-header-footer);
     display: flex;
@@ -108,7 +114,9 @@ img {
     transform: scale(0.98);
 }
 
-/* ГЛАВНЫЙ ЭКРАН (Hero)*/
+/* =========================================
+   ГЛАВНЫЙ ЭКРАН (Hero)
+   ========================================= */
 .hero {
     text-align: center;
     padding: 60px 20px 40px;
@@ -137,7 +145,9 @@ h1 {
     margin-bottom: 40px;
 }
 
-/* КОНТЕЙНЕР ПОИСКА И ФИЛЬТРОВ*/
+/* =========================================
+   КОНТЕЙНЕР ПОИСКА И ФИЛЬТРОВ
+   ========================================= */
 .search-area {
     width: 100%;
     max-width: 600px;
@@ -235,7 +245,9 @@ h1 {
     object-fit: contain;
 }
 
-/*ВЫПАДАЮЩЕЕ ОКНО ФИЛЬТРОВ*/
+/* =========================================
+   ВЫПАДАЮЩЕЕ ОКНО ФИЛЬТРОВ
+   ========================================= */
 .filter-dropdown {
     position: absolute;
     top: 100%;
@@ -309,7 +321,9 @@ h1 {
     background-repeat: no-repeat;
 }
 
-/*БЛОК С КАРТОЧКАМИ (Grid)*/
+/* =========================================
+   БЛОК С КАРТОЧКАМИ (Grid)
+   ========================================= */
 .cards-section {
     padding: 0 40px 60px;
     display: flex;
@@ -325,6 +339,7 @@ h1 {
     max-width: 1100px;
 }
 
+/* Делаем сетку 3x2 для 6 карточек на десктопе */
 .cards-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -426,12 +441,17 @@ h1 {
     width: 45px;
     height: 45px;
     padding: 0;
-    cursor: not-allowed;
+    cursor: pointer;
     transition: transform 0.3s ease;
 }
 
-.btn-refresh:disabled {
-    opacity: 1;
+.btn-refresh:hover {
+    transform: rotate(90deg) scale(1.1);
+}
+
+.btn-refresh:focus-visible {
+    outline: 2px solid var(--color-header-footer);
+    outline-offset: 2px;
 }
 
 .btn-refresh img {
@@ -441,7 +461,9 @@ h1 {
     display: block;
 }
 
-/*Footer */
+/* =========================================
+   ПОДВАЛ (Footer)
+   ========================================= */
 .site-footer {
     background-color: var(--color-header-footer);
     color: var(--color-text-main);
@@ -462,7 +484,9 @@ h1 {
     font-weight: 700;
 }
 
-/*ОБЩИЕ СТИЛИ МОДАЛЬНЫХ ОКОН*/
+/* =========================================
+   ОБЩИЕ СТИЛИ МОДАЛЬНЫХ ОКОН
+   ========================================= */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -518,7 +542,9 @@ h1 {
     color: var(--color-text-main);
 }
 
-/*СТИЛИ ДЛЯ ОКНА ДЕТАЛЕЙ КАРТОЧКИ */
+/* =========================================
+   СТИЛИ ДЛЯ ОКНА ДЕТАЛЕЙ КАРТОЧКИ
+   ========================================= */
 .modal-img {
     width: 150px;
     height: 150px;
@@ -559,7 +585,9 @@ h1 {
     background-color: #5d6c1c;
 }
 
-/*СТИЛИ ДЛЯ ОКНА ПРЕДУПРЕЖДЕНИЙ*/
+/* =========================================
+   СТИЛИ ДЛЯ ОКНА ПРЕДУПРЕЖДЕНИЙ (ALERT)
+   ========================================= */
 .alert-content {
     max-width: 400px;
     padding: 30px;
@@ -605,7 +633,9 @@ h1 {
     padding: 12px 30px;
 }
 
-/*АДАПТИВНОСТЬ (Mobile)*/
+/* =========================================
+   АДАПТИВНОСТЬ (Mobile)
+   ========================================= */
 @media (max-width: 768px) {
     .site-header {
         padding: 10px 15px;
@@ -769,7 +799,7 @@ h1 {
     }
 
     .alert-buttons {
-        flex-direction: column-reverse; /* Кнопки встают друг под другом на мобильном */
+        flex-direction: column-reverse;
     }
 
     .alert-buttons button {

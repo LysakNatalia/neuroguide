@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>НейроГид — подбор нейросетей под ваши задачи</title>
-    <!-- Подключаем шрифт Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
@@ -19,15 +18,20 @@
             <a href="#search-section" aria-label="Поиск">
                 <img src="assets/images/logo.png" alt="Иконка поиска" class="header-icon">
             </a>
+            <!-- Кнопка "История" -->
             <a href="#" aria-label="История чата" class="js-btn-history">
                 <img src="assets/images/icon-history.png" alt="Иконка истории" class="header-icon">
             </a>
-            <a href="#" aria-label="Новая подборка" class="js-btn-new-chat">
+            <!-- Кнопка "Новый чат" (заблокирована) -->
+            <a href="#" aria-label="Новая подборка" class="js-btn-new-chat disabled-icon" style="opacity: 0.5; pointer-events: none;">
                 <img src="assets/images/icon-new.png" alt="Иконка плюс" class="header-icon">
             </a>
         </div>
         
-        <button class="btn-login js-btn-login" type="button">Войти</button>
+        <div class="auth-container" id="auth-container">
+            <!-- Здесь будет кнопка "Войти" или профиль пользователя -->
+            <button class="btn-login js-btn-login" type="button">Войти</button>
+        </div>
     </header>
 
     <!-- Основной контент -->
@@ -87,17 +91,14 @@
         <!-- Секция с карточками -->
         <section class="cards-section">
             <div class="cards-wrapper">
-                <!-- Контейнер для динамической загрузки карточек -->
                 <div class="cards-container" id="cards-container">
                     <!-- Карточки будут загружены сюда через JavaScript -->
                 </div>
 
-                <!-- Сообщение, если ничего не найдено -->
                 <p id="no-results" style="display: none; text-align: center; font-size: 20px; margin-top: 20px; color: var(--color-text-sub); font-weight: 700;">
                     По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
                 </p>
                 
-                <!-- Кнопка обновить (активна) -->
                 <button class="btn-refresh js-btn-refresh" aria-label="Обновить подборку">
                     <img src="assets/images/icon-refresh.png" alt="Иконка обновления">
                 </button>
@@ -119,33 +120,57 @@
             <h2 id="modal-title">Заголовок</h2>
             <p id="modal-desc" style="margin-bottom: 10px;">Описание...</p>
             
-            <!-- Блок с рекомендованными инструментами -->
             <div class="modal-tools-section">
                 <h3>Рекомендуемые инструменты:</h3>
-                <ul id="modal-tools-list" class="modal-tools-list">
-                    <!-- Сюда будут подставляться инструменты через JS -->
-                </ul>
+                <ul id="modal-tools-list" class="modal-tools-list"></ul>
             </div>
 
-            <!-- Блок с заглушкой для промпта -->
             <div class="modal-prompt-section">
                 <h3>Готовый промпт:</h3>
                 <p class="prompt-placeholder">К сожалению, на данный момент нейросеть недоступна, поэтому мы не можем предоставить готовый промпт под вашу задачу.</p>
+            </div>
+
+            <!-- Блок рейтинга (звездочки) -->
+            <div class="modal-rating-section">
+                <h3>Оцените этот сценарий:</h3>
+                <div class="rating-stars" id="modal-rating-stars">
+                    <span class="star" data-value="1">★</span>
+                    <span class="star" data-value="2">★</span>
+                    <span class="star" data-value="3">★</span>
+                    <span class="star" data-value="4">★</span>
+                    <span class="star" data-value="5">★</span>
+                </div>
+                <p class="rating-result" id="rating-result-text">Ваша оценка: 4.5</p>
             </div>
 
             <button class="btn-primary" style="margin-top: 20px;">Перейти к инструменту</button>
         </div>
     </div>
 
-    <!-- Модальное окно для предупреждений (Войти, Новый чат) -->
+    <!-- Модальное окно для предупреждений/форм -->
     <div class="modal-overlay" id="alert-overlay">
         <div class="modal-content alert-content">
             <h2 id="alert-title">Заголовок</h2>
             <p id="alert-message">Текст сообщения...</p>
+            
+            <!-- Поля для регистрации (появляются в нужный момент) -->
+            <div id="auth-inputs" style="display: none; margin-bottom: 20px;">
+                <input type="text" id="reg-name" placeholder="Ваше имя" class="auth-input" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid var(--color-border);">
+            </div>
+            
             <div class="alert-buttons">
                 <button class="btn-secondary" id="alert-cancel" style="display: none;">Отмена</button>
                 <button class="btn-primary" id="alert-ok">ОК</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно истории -->
+    <div class="modal-overlay" id="history-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" id="history-close" aria-label="Закрыть окно">&times;</button>
+            <h2>История просмотров</h2>
+            <ul id="history-list" class="history-list" style="list-style: none; padding: 0; margin-top: 20px;"></ul>
         </div>
     </div>
 

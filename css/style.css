@@ -114,6 +114,31 @@ img {
     transform: scale(0.98);
 }
 
+/* Профиль пользователя */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
 /* =========================================
    ГЛАВНЫЙ ЭКРАН (Hero)
    ========================================= */
@@ -146,7 +171,7 @@ h1 {
 }
 
 /* =========================================
-   КОНТЕЙНЕР ПОИСКА И ФИЛЬТРОВ
+   ПОИСК И ФИЛЬТРЫ
    ========================================= */
 .search-area {
     width: 100%;
@@ -484,7 +509,7 @@ h1 {
 }
 
 /* =========================================
-   МОДАЛЬНОЕ ОКНО
+   ОБЩИЕ СТИЛИ МОДАЛЬНЫХ ОКОН
    ========================================= */
 .modal-overlay {
     position: fixed;
@@ -498,7 +523,6 @@ h1 {
     justify-content: center;
     align-items: center;
     z-index: 1000;
-    
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
@@ -543,6 +567,9 @@ h1 {
     color: var(--color-text-main);
 }
 
+/* =========================================
+   ОКНО КАРТОЧКИ (ДЕТАЛИ)
+   ========================================= */
 .modal-img {
     width: 120px;
     height: 120px;
@@ -563,7 +590,6 @@ h1 {
     text-align: center;
 }
 
-/* Блок инструментов в модалке */
 .modal-tools-section {
     background-color: var(--color-bg-main);
     padding: 20px;
@@ -572,7 +598,8 @@ h1 {
 }
 
 .modal-tools-section h3, 
-.modal-prompt-section h3 {
+.modal-prompt-section h3, 
+.modal-rating-section h3 {
     font-size: 18px;
     margin-bottom: 15px;
     color: var(--color-text-main);
@@ -608,7 +635,6 @@ h1 {
     color: var(--color-text-sub);
 }
 
-/* Блок промпта */
 .modal-prompt-section {
     background-color: #f8f9fa;
     padding: 20px;
@@ -624,8 +650,43 @@ h1 {
     font-style: italic;
 }
 
+/* Блок рейтинга */
+.modal-rating-section {
+    background-color: var(--color-bg-main);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 40px;
+    color: #D9D2D0;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.rating-stars .star {
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.rating-stars .star.active, 
+.rating-stars .star:hover {
+    color: var(--color-accent);
+}
+
+.rating-result {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
 /* =========================================
-   СТИЛИ ДЛЯ ОКНА ПРЕДУПРЕЖДЕНИЙ (ALERT)
+   ОКНО ПРЕДУПРЕЖДЕНИЙ (ALERT)
    ========================================= */
 .alert-content {
     max-width: 400px;
@@ -643,6 +704,16 @@ h1 {
     color: var(--color-text-main);
     margin-bottom: 25px;
     line-height: 1.5;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    font-family: var(--font-family);
+    font-size: 16px;
 }
 
 .alert-buttons {
@@ -691,6 +762,36 @@ h1 {
 }
 
 /* =========================================
+   ОКНО ИСТОРИИ
+   ========================================= */
+.history-list li {
+    background-color: var(--color-bg-main);
+    padding: 15px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    border-left: 4px solid var(--color-accent);
+}
+
+.history-title {
+    font-weight: 700;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.history-filters {
+    font-size: 14px;
+    color: var(--color-text-sub);
+}
+
+.history-date {
+    font-size: 12px;
+    color: var(--color-border);
+    margin-top: 5px;
+    display: block;
+}
+
+/* =========================================
    АДАПТИВНОСТЬ (Mobile)
    ========================================= */
 @media (max-width: 768px) {
@@ -710,6 +811,11 @@ h1 {
     .btn-login {
         padding: 6px 16px;
         font-size: 16px;
+    }
+
+    .user-profile {
+        font-size: 14px;
+        gap: 10px;
     }
 
     .hero {

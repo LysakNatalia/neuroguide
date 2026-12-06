@@ -7,9 +7,14 @@
         "tags": ["paid", "russian"],
         "image": "assets/images/gift.jpg",
         "tools": [
-            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Хорошо справляется с креативными идеями и анализом текста." },
-            { "name": "YandexGPT", "type": "russian", "price": "paid", "desc": "Быстрый поиск идей с интеграцией в экосистему Яндекса." },
-            { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Универсальный помощник для генерации списков подарков." }
+            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Бесплатно подскажет идеи и проанализирует текст." },
+            { "name": "Шедеврум", "type": "russian", "price": "free", "desc": "Может сгенерировать картинку открытки." },
+            { "name": "Яндекс 360 с Алисой", "type": "russian", "price": "paid", "desc": "Встроенный ИИ в экосистему для поиска идей." },
+            { "name": "ReText.AI", "type": "russian", "price": "paid", "desc": "Платный российский сервис для генерации текстов." },
+            { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Универсальный помощник для генерации списков подарков." },
+            { "name": "HuggingChat", "type": "foreign", "price": "free", "desc": "Бесплатный аналог ChatGPT с открытым кодом." },
+            { "name": "Midjourney", "type": "foreign", "price": "paid", "desc": "Создаст уникальные арты для открыток." },
+            { "name": "Jasper AI", "type": "foreign", "price": "paid", "desc": "Профессиональный платный копирайтер." }
         ]
     },
     {
@@ -20,9 +25,14 @@
         "tags": ["free", "foreign"],
         "image": "assets/images/code.png",
         "tools": [
-            { "name": "GitHub Copilot", "type": "foreign", "price": "paid", "desc": "Лучший автокомплит для написания кода прямо в редакторе." },
+            { "name": "Yandex Code Assistant", "type": "russian", "price": "free", "desc": "Российский аналог для автодополнения кода." },
+            { "name": "GigaChat Code", "type": "russian", "price": "free", "desc": "Находит баги и пишет функции." },
+            { "name": "MTS AI (Cotype)", "type": "russian", "price": "paid", "desc": "Умный автокомплит для корпоративной разработки." },
+            { "name": "GigaCode", "type": "russian", "price": "paid", "desc": "Платная версия ассистента для команд." },
             { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Поможет найти баг или написать функцию с нуля." },
-            { "name": "Yandex Code Assistant", "type": "russian", "price": "free", "desc": "Российский аналог для автодополнения кода." }
+            { "name": "Codeium", "type": "foreign", "price": "free", "desc": "Бесплатный автокомплит для редакторов." },
+            { "name": "GitHub Copilot", "type": "foreign", "price": "paid", "desc": "Лучший автокомплит для написания кода прямо в редакторе." },
+            { "name": "Tabnine", "type": "foreign", "price": "paid", "desc": "ИИ-помощник с фокусом на безопасность кода." }
         ]
     },
     {
@@ -34,8 +44,13 @@
         "image": "assets/images/palette.png",
         "tools": [
             { "name": "Kandinsky", "type": "russian", "price": "free", "desc": "Отличная российская модель для генерации артов." },
+            { "name": "Шедеврум", "type": "russian", "price": "free", "desc": "Бесплатная генерация картинок от Яндекса." },
+            { "name": "Яндекс ART", "type": "russian", "price": "paid", "desc": "Коммерческая генерация изображений." },
+            { "name": "GigaChat Vision", "type": "russian", "price": "paid", "desc": "Платная генерация картинок от Сбера." },
+            { "name": "Bing Image Creator", "type": "foreign", "price": "free", "desc": "Бесплатно генерирует картинки через DALL-E." },
+            { "name": "Leonardo AI", "type": "foreign", "price": "free", "desc": "Есть бесплатный лимит на генерацию." },
             { "name": "Midjourney", "type": "foreign", "price": "paid", "desc": "Эталон качества, но требует оплаты и VPN." },
-            { "name": "Шедеврум", "type": "russian", "price": "free", "desc": "Бесплатная генерация картинок от Яндекса." }
+            { "name": "DALL-E 3", "type": "foreign", "price": "paid", "desc": "Платная генерация через API OpenAI." }
         ]
     },
     {
@@ -47,8 +62,13 @@
         "image": "assets/images/document.png", 
         "tools": [
             { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Может переписать текст в официально-деловом стиле." },
+            { "name": "Яндекс (Алиса)", "type": "russian", "price": "free", "desc": "Поможет проверить орфографию и пунктуацию." },
             { "name": "Яндекс 360 с Алисой", "type": "russian", "price": "paid", "desc": "Встроенный ИИ для работы с текстом и документами." },
-            { "name": "Notion AI", "type": "foreign", "price": "paid", "desc": "Удобен для структурирования заметок и отчетов." }
+            { "name": "ReText.AI", "type": "russian", "price": "paid", "desc": "Российский сервис для рерайта документов." },
+            { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Может переписать текст и исправить ошибки." },
+            { "name": "Grammarly", "type": "foreign", "price": "free", "desc": "Бесплатная проверка грамматики и стиля." },
+            { "name": "Notion AI", "type": "foreign", "price": "paid", "desc": "Удобен для структурирования заметок и отчетов." },
+            { "name": "Grammarly Premium", "type": "foreign", "price": "paid", "desc": "Продвинутая проверка стилистики для бизнеса." }
         ]
     },
     {
@@ -59,9 +79,14 @@
         "tags": ["free", "russian"],
         "image": "assets/images/whiteboard.png",
         "tools": [
-            { "name": "Gamma.app", "type": "foreign", "price": "free", "desc": "Генерирует красивые слайды по текстовому описанию." },
             { "name": "YandexGPT", "type": "russian", "price": "free", "desc": "Поможет составить план и текст для каждого слайда." },
-            { "name": "Tome", "type": "foreign", "price": "paid", "desc": "Продвинутая генерация презентаций с картинками." }
+            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Сгенерирует структуру презентации." },
+            { "name": "Яндекс 360 с Алисой", "type": "russian", "price": "paid", "desc": "Поможет с текстом и оформлением в облаке." },
+            { "name": "Pruffme", "type": "russian", "price": "paid", "desc": "Российский сервис для создания презентаций." },
+            { "name": "Gamma.app", "type": "foreign", "price": "free", "desc": "Генерирует красивые слайды по текстовому описанию." },
+            { "name": "Tome", "type": "foreign", "price": "free", "desc": "Есть бесплатный лимит на генерацию слайдов." },
+            { "name": "Beautiful.ai", "type": "foreign", "price": "paid", "desc": "Умные шаблоны для профессиональных презентаций." },
+            { "name": "Tome Pro", "type": "foreign", "price": "paid", "desc": "Продвинутая генерация презентаций с картинками." }
         ]
     },
     {
@@ -72,12 +97,17 @@
         "tags": ["paid", "foreign"],
         "image": "assets/images/film-camera.png",
         "tools": [
+            { "name": "MTS Link AI", "type": "russian", "price": "free", "desc": "Бесплатная базовая расшифровка встреч." },
+            { "name": "Яндекс (Алиса)", "type": "russian", "price": "free", "desc": "Может расшифровать короткие аудио." },
+            { "name": "MTS Link AI Pro", "type": "russian", "price": "paid", "desc": "Расширенная расшифровка с разделением спикеров." },
+            { "name": "СберБизнес Софт", "type": "russian", "price": "paid", "desc": "Платная расшифровка для корпоративных клиентов." },
             { "name": "Whisper (OpenAI)", "type": "foreign", "price": "free", "desc": "Лучшая модель для распознавания речи, есть бесплатные веб-версии." },
+            { "name": "Otter.ai", "type": "foreign", "price": "free", "desc": "Есть бесплатный лимит минут в месяц." },
             { "name": "Notta", "type": "foreign", "price": "paid", "desc": "Сервис с хорошей точностью и разделением по спикерам." },
-            { "name": "MTS Link AI", "type": "russian", "price": "paid", "desc": "Встроенная расшифровка встреч в российском сервисе." }
+            { "name": "Rev.com", "type": "foreign", "price": "paid", "desc": "Профессиональная платная расшифровка." }
         ]
     },
-        {
+    {
         "id": 7,
         "title": "Готовка по рецепту",
         "category": "Быт",
@@ -85,9 +115,14 @@
         "tags": ["free", "russian"],
         "image": "assets/images/pancakes.png",
         "tools": [
-            { "name": "Сайт «Повар.ру»", "type": "russian", "price": "free", "desc": "Огромная база рецептов с фильтром по ингредиентам, которые есть дома." },
-            { "name": "Яндекс (Алиса)", "type": "russian", "price": "free", "desc": "Задайте вопрос голосом: «Что приготовить из курицы и картошки?» — Алиса найдёт рецепты." },
-            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Перечислите продукты в чате, и нейросеть придумает пошаговый рецепт." }
+            { "name": "Сайт «Повар.ру»", "type": "russian", "price": "free", "desc": "Огромная база рецептов с фильтром по ингредиентам." },
+            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Отлично составляет рецепты из списка доступных продуктов." },
+            { "name": "Яндекс (Алиса)", "type": "russian", "price": "free", "desc": "Задайте вопрос голосом: «Что приготовить из курицы?»." },
+            { "name": "Еда.ру (Premium)", "type": "russian", "price": "paid", "desc": "Платный доступ к закрытым рецептам шеф-поваров." },
+            { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Поможет придумать необычное блюдо из простых ингредиентов." },
+            { "name": "Whisk", "type": "foreign", "price": "free", "desc": "Умный поиск рецептов по фото продуктов." },
+            { "name": "Paprika Recipe Manager", "type": "foreign", "price": "paid", "desc": "Платное приложение для сбора рецептов." },
+            { "name": "Mealime Pro", "type": "foreign", "price": "paid", "desc": "Платное планирование меню на неделю." }
         ]
     },
     {
@@ -100,7 +135,12 @@
         "tools": [
             { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Хорошо пишет посты в разных тональностях." },
             { "name": "YandexGPT", "type": "russian", "price": "free", "desc": "Может предложить вирусные заголовки и идеи." },
-            { "name": "ReText.AI", "type": "russian", "price": "paid", "desc": "Российский сервис для рерайта и генерации текстов." }
+            { "name": "ReText.AI", "type": "russian", "price": "paid", "desc": "Российский сервис для рерайта и генерации текстов." },
+            { "name": "СберБизнес Софт", "type": "russian", "price": "paid", "desc": "Помощник в написании продающих текстов." },
+            { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Сгенерирует текст для любого поста." },
+            { "name": "Copy.ai", "type": "foreign", "price": "free", "desc": "Есть бесплатный лимит на генерацию текстов." },
+            { "name": "Jasper AI", "type": "foreign", "price": "paid", "desc": "Лучший платный инструмент для маркетологов." },
+            { "name": "Writesonic", "type": "foreign", "price": "paid", "desc": "Профессиональный генератор контента." }
         ]
     },
     {
@@ -111,9 +151,14 @@
         "tags": ["free", "foreign"],
         "image": "assets/images/quillandinkpot.png",
         "tools": [
+            { "name": "Yandex Translate", "type": "russian", "price": "free", "desc": "Быстрый и качественный перевод для русского языка." },
+            { "name": "GigaChat", "type": "russian", "price": "free", "desc": "Может перевести текст с учетом контекста." },
+            { "name": "PROMT", "type": "russian", "price": "paid", "desc": "Профессиональный платный переводчик." },
+            { "name": "Яндекс 360 (Переводчик)", "type": "russian", "price": "paid", "desc": "Встроенный в облако переводчик для документов." },
             { "name": "DeepL", "type": "foreign", "price": "free", "desc": "Лучший машинный переводчик, сохраняет стиль текста." },
             { "name": "ChatGPT", "type": "foreign", "price": "free", "desc": "Может перевести текст и адаптировать его под культуру." },
-            { "name": "Yandex Translate", "type": "russian", "price": "free", "desc": "Быстрый и качественный перевод для русского языка." }
+            { "name": "DeepL Pro", "type": "foreign", "price": "paid", "desc": "Платная версия с переводом целых документов." },
+            { "name": "Reverso", "type": "foreign", "price": "paid", "desc": "Платный сервис с переводом в контексте." }
         ]
     }
 ]

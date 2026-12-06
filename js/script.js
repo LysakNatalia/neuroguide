@@ -183,6 +183,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Кнопка "Новый чат" неактивна (использует disabled-icon в HTML), 
+    // но если пользователь как-то кликнет, покажем сообщение
     document.querySelector('.js-btn-new-chat').addEventListener('click', (e) => {
         e.preventDefault();
         showAlert('Функция недоступна', 'Извините, создание нового чата пока недоступно, так как нет подключенной нейросети для ведения диалога.');
@@ -230,18 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             renderRating(currentCardId);
             
-            // Обновляем текст оценки прямо на карточке в ленте
-            const cardElements = document.querySelectorAll('.card');
-            cardElements.forEach(cardEl => {
-                // Ищем карточку, у которой совпадает ID (мы можем передать его через data-атрибут, если нужно, но проще обновить все)
-                // В данном случае, так как ID не хранится в data-атрибуте карточки, 
-                // мы просто перерисовываем ленту или ищем по заголовку.
-                // Давайте просто перерисуем карточки, чтобы применились новые оценки:
-                // (Более простой вариант — перезагрузить ленту)
-            });
-            
-            // Перерисовываем текущую ленту (вызовем функцию поиска/фильтрации)
-            // Но чтобы не сбрасывать фильтры, просто вызовем функцию отрисовки заново
+            // Перерисовываем текущую ленту, чтобы оценка на карточке обновилась
             const currentText = searchInput.value.toLowerCase().trim();
             const activeFilters = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
             if (currentText === '' && activeFilters.length === 0) {

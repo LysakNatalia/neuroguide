@@ -15,15 +15,14 @@
     <!-- Шапка сайта -->
     <header class="site-header">
         <div class="header-icons">
-            <a href="#search-section" aria-label="Поиск">
+            <!-- data-tooltip служит для подсказки при наведении -->
+            <a href="#search-section" aria-label="Поиск" data-tooltip="Поиск по задачам">
                 <img src="assets/images/logo.png" alt="Иконка поиска" class="header-icon">
             </a>
-            <!-- Кнопка "История" -->
-            <a href="#" aria-label="История чата" class="js-btn-history">
+            <a href="#" aria-label="История чата" class="js-btn-history" data-tooltip="История просмотров">
                 <img src="assets/images/icon-history.png" alt="Иконка истории" class="header-icon">
             </a>
-            <!-- Кнопка "Новый чат" (заблокирована) -->
-            <a href="#" aria-label="Новая подборка" class="js-btn-new-chat disabled-icon" style="opacity: 0.5; pointer-events: none;">
+            <a href="#" aria-label="Новая подборка" class="js-btn-new-chat disabled-icon" data-tooltip="Новый чат (недоступно)">
                 <img src="assets/images/icon-new.png" alt="Иконка плюс" class="header-icon">
             </a>
         </div>
@@ -53,7 +52,7 @@
                     </div>
                     
                     <div class="filter-wrapper">
-                        <button class="btn-filter" aria-label="Фильтры">
+                        <button class="btn-filter" aria-label="Фильтры" data-tooltip="Фильтры">
                             <img src="assets/images/icon-filter.png" alt="Иконка фильтра" class="filter-btn-icon">
                         </button>
 
@@ -99,7 +98,7 @@
                     По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
                 </p>
                 
-                <button class="btn-refresh js-btn-refresh" aria-label="Обновить подборку">
+                <button class="btn-refresh js-btn-refresh" aria-label="Обновить подборку" data-tooltip="Обновить подборку">
                     <img src="assets/images/icon-refresh.png" alt="Иконка обновления">
                 </button>
             </div>
@@ -130,7 +129,6 @@
                 <p class="prompt-placeholder">К сожалению, на данный момент нейросеть недоступна, поэтому мы не можем предоставить готовый промпт под вашу задачу.</p>
             </div>
 
-            <!-- Блок рейтинга (звездочки) -->
             <div class="modal-rating-section">
                 <h3>Оцените этот сценарий:</h3>
                 <div class="rating-stars" id="modal-rating-stars">
@@ -153,9 +151,8 @@
             <h2 id="alert-title">Заголовок</h2>
             <p id="alert-message">Текст сообщения...</p>
             
-            <!-- Поля для регистрации (появляются в нужный момент) -->
             <div id="auth-inputs" style="display: none; margin-bottom: 20px;">
-                <input type="text" id="reg-name" placeholder="Ваше имя" class="auth-input" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid var(--color-border);">
+                <input type="text" id="reg-name" placeholder="Ваше имя" class="auth-input">
             </div>
             
             <div class="alert-buttons">
@@ -167,7 +164,7 @@
 
     <!-- Модальное окно истории -->
     <div class="modal-overlay" id="history-overlay">
-        <div class="modal-content" style="max-width: 600px;">
+        <div class="modal-content">
             <button class="modal-close" id="history-close" aria-label="Закрыть окно">&times;</button>
             <h2>История просмотров</h2>
             <ul id="history-list" class="history-list" style="list-style: none; padding: 0; margin-top: 20px;"></ul>

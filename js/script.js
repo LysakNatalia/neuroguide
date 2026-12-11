@@ -139,6 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         historyOverlay.classList.add('active');
     }
+    
 
     // =========================================
     // 5. КАСТОМНЫЕ ОКНА (ALERT)
@@ -247,6 +248,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    document.querySelectorAll('.star').forEach(star => {
+    star.addEventListener('click', () => {
+        const val = star.dataset.value;
+        localStorage.setItem('rating', val);
+    });
+});
 
     // =========================================
     // 8. ЗАГРУЗКА И ОТРИСОВКА КАРТОЧЕК
